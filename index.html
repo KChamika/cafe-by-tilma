@@ -1,0 +1,1735 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="The Cafe by Tilma, Matugama — coffee, pâtisserie, seafood signatures, mocktails and celebrations. No. 129 Kalutara–Matugama Road. Open daily 7 AM–10 PM.">
+<link rel="icon" href="data:,">
+<title>The Cafe by Tilma — Matugama</title>
+<link rel="preload" as="image" href="__IMG0__" imagesrcset="__IMG1__ 640w, __IMG0__ 900w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="__IMG2__" imagesrcset="__IMG2__ 640w, __IMG3__ 900w" imagesizes="(max-width:900px) 190px, 330px">
+<link rel="preload" as="image" href="__IMG4__" imagesrcset="__IMG4__ 640w, __IMG5__ 1000w" imagesizes="(max-width:900px) 190px, 330px">
+<link rel="preload" as="image" href="__IMG6__" imagesrcset="__IMG6__ 640w, __IMG7__ 900w" imagesizes="(max-width:900px) 190px, 330px">
+<link rel="preload" as="image" href="__IMG8__" imagesrcset="__IMG8__ 640w, __IMG9__ 800w" imagesizes="(max-width:900px) 190px, 330px">
+<link rel="preload" as="image" href="__IMG10__" imagesrcset="__IMG10__ 900w, __IMG11__ 1200w" imagesizes="100vw">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --espresso:#150d07; --espresso2:#211409; --ink:#2a1a0e;
+  --ivory:#f5ecdb; --linen:#efe3cd; --paper:#f8f2e6;
+  --gold:#c9a35c; --gold2:#e7c98a; --muted:#6f5b45;
+  --line:rgba(201,163,92,.35); --line-d:rgba(42,26,14,.16);
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Manrope",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html.splashing,html.splashing body{overflow:hidden;height:100%}
+body{font-family:var(--sans);background:var(--espresso);color:var(--ivory);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;background:var(--espresso2)}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+button,select,summary{min-height:44px}
+:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:4px}
+::selection{background:var(--gold);color:var(--espresso)}
+.label{font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;font-weight:700}
+.gold{color:var(--gold2)}
+section[id]{scroll-margin-top:76px}
+
+/* ============ SPLASH : photo in front → shocks down → name ============ */
+#splash{position:fixed;inset:0;z-index:300;overflow:hidden;cursor:pointer;touch-action:none;
+  background:radial-gradient(120% 90% at 50% 0%,#33200f,#150d07 58%,#0a0502)}
+#splash.play{animation:spExit .55s cubic-bezier(.7,0,.3,1) 3s forwards}
+@keyframes spExit{to{visibility:hidden;transform:translateY(-102%)}}
+#splash.gone{animation:none;transform:translateY(-102%);pointer-events:none;
+  transition:transform .4s cubic-bezier(.7,0,.3,1)}
+.sp-shake{position:absolute;inset:0}
+#splash.play .sp-shake{animation:spShake .45s ease-out 1.45s both}
+@keyframes spShake{
+  0%{transform:translate(0,0)}18%{transform:translate(0,7px)}
+  38%{transform:translate(3px,-4px)}58%{transform:translate(-3px,3px)}
+  78%{transform:translate(1px,-1px)}100%{transform:translate(0,0)}}
+.sp-photo{position:absolute;inset:0;will-change:transform;transform:scale(1.14) translateY(-2%)}
+#splash.play .sp-photo{animation:spDrop 3.4s forwards}
+.sp-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;
+  filter:brightness(.94) saturate(1.06)}
+.sp-photo::before{content:"";position:absolute;inset:0;z-index:1;
+  box-shadow:inset 0 0 0 1px rgba(231,201,138,.55),inset 0 0 120px rgba(10,5,2,.55)}
+.sp-photo::after{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(10,5,2,.42),transparent 30%,transparent 62%,rgba(10,5,2,.62))}
+@keyframes spDrop{
+  0%{transform:scale(1.14) translateY(-2%);animation-timing-function:cubic-bezier(.22,1,.36,1)}
+  30%{transform:scale(1.05) translateY(0);animation-timing-function:cubic-bezier(.6,0,.9,.35)}
+  43%{transform:scale(.74) translateY(18vh);animation-timing-function:cubic-bezier(.22,1,.36,1)}
+  48%{transform:scale(.755) translateY(17.1vh);animation-timing-function:ease-in-out}
+  54%{transform:scale(.74) translateY(18vh)}
+  100%{transform:scale(.74) translateY(18vh)}}
+.sp-flash{position:absolute;left:50%;top:74%;width:130vmin;height:130vmin;z-index:2;pointer-events:none;
+  transform:translate(-50%,-50%);opacity:0;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,224,170,.75),rgba(231,201,138,.22) 42%,transparent 68%);
+  }
+#splash.play .sp-flash{animation:spFlash .7s ease-out 1.45s both}
+@keyframes spFlash{0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}
+  22%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(1.15)}}
+.sp-shock{position:absolute;left:50%;top:80%;width:92vmin;height:92vmin;z-index:2;pointer-events:none;
+  border:2px solid rgba(231,201,138,.9);border-radius:50%;opacity:0;
+  }
+#splash.play .sp-shock{animation:spShock .9s cubic-bezier(.16,1,.3,1) 1.45s both}
+.sp-shock.s2{border-width:1px;border-color:rgba(231,201,138,.55)}
+#splash.play .sp-shock.s2{animation-delay:1.59s}
+@keyframes spShock{0%{opacity:.95;transform:translate(-50%,-50%) scale(.16,.055)}
+  100%{opacity:0;transform:translate(-50%,-50%) scale(1.9,.62)}}
+.sp-steam{position:absolute;bottom:14vh;z-index:2;width:110px;height:110px;border-radius:50%;pointer-events:none;
+  opacity:0;background:radial-gradient(circle,rgba(245,236,219,.5),rgba(245,236,219,0) 68%)}
+#splash.play .sp-steam{animation:spSteam 1.2s ease-out both}
+@keyframes spSteam{0%{opacity:0;transform:translateY(26px) scale(.55)}
+  30%{opacity:.55}100%{opacity:0;transform:translateY(-150px) scale(1.9)}}
+.sp-name-wrap{position:absolute;left:0;right:0;top:0;z-index:3;text-align:center;
+  padding:4.5vh 20px 0;pointer-events:none}
+.sp-eyebrow{font-family:var(--serif);font-size:clamp(26px,4.6vw,54px);letter-spacing:.34em;
+  text-indent:.34em;text-transform:uppercase;font-weight:700;color:var(--gold2);opacity:0;
+  text-shadow:0 4px 30px rgba(0,0,0,.7)}
+#splash.play .sp-eyebrow{animation:spRise .7s cubic-bezier(.16,1,.3,1) 1.43s both}
+.sp-name{font-family:var(--serif);font-style:italic;font-weight:600;color:var(--ivory);
+  font-size:clamp(78px,15.5vw,176px);line-height:.92;margin:2px 0 0;
+  text-shadow:0 6px 44px rgba(0,0,0,.65)}
+.sp-name span{display:inline-block;opacity:0;transform:translateY(52px) rotate(3deg)}
+#splash.play .sp-name span{animation:spLetter .85s cubic-bezier(.16,1,.3,1) both}
+@keyframes spLetter{to{opacity:1;transform:none}}
+@keyframes spRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.sp-rule{width:min(340px,62vw);height:1px;margin:16px auto 14px;transform:scaleX(0);
+  background:linear-gradient(90deg,transparent,var(--gold2),transparent)}
+#splash.play .sp-rule{animation:spRule 1s cubic-bezier(.16,1,.3,1) 1.95s both}
+@keyframes spRule{to{transform:scaleX(1)}}
+.sp-sub{font-size:clamp(12px,1.8vw,16px);letter-spacing:.58em;text-indent:.58em;
+  text-transform:uppercase;font-weight:800;color:var(--linen);opacity:0}
+#splash.play .sp-sub{animation:spRise .7s cubic-bezier(.16,1,.3,1) 2.07s both}
+#splashSkip{position:absolute;left:0;right:0;z-index:4;text-align:center;pointer-events:none;
+  bottom:max(26px,env(safe-area-inset-bottom));
+  font-size:10px;letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;
+  color:rgba(239,227,205,.85);text-shadow:0 2px 12px rgba(0,0,0,.8);opacity:0}
+#splash.play #splashSkip{animation:spRise .6s ease 1.9s both}
+
+#scrollProgress{position:fixed;top:0;left:0;right:0;height:2px;z-index:180;
+  background:linear-gradient(90deg,var(--gold),var(--gold2));
+  transform:scaleX(0);transform-origin:left;will-change:transform}
+
+/* ============ nav ============ */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;
+  justify-content:space-between;gap:16px;padding:14px clamp(16px,4vw,52px);
+  background:linear-gradient(180deg,rgba(13,7,3,.62),transparent);
+  border-bottom:1px solid transparent;transition:background .35s,border-color .35s}
+nav.solid{background:rgba(21,13,7,.94);border-color:var(--line)}
+.brand{text-decoration:none;line-height:1;display:flex;align-items:center;gap:12px;min-height:44px}
+.brand .mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:50%;display:grid;
+  place-items:center;font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold2);flex:none}
+.brand b{font-family:var(--serif);font-size:23px;font-weight:600;letter-spacing:.02em;display:block}
+.brand small{font-size:9.5px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold2)}
+.nav-links{display:flex;gap:clamp(14px,3vw,38px);align-items:center}
+.nav-links a{text-decoration:none;font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+  font-weight:700;padding:12px 2px;position:relative}
+.nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:6px;height:1px;
+  background:var(--gold);transition:right .35s}
+.nav-links a:hover::after{right:0}
+.call-btn{text-decoration:none;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;
+  padding:11px 22px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;
+  transition:background .3s,color .3s;white-space:nowrap}
+.call-btn:hover{background:var(--gold);color:var(--espresso)}
+#burger{display:none;background:rgba(21,13,7,.55);border:1px solid var(--line);border-radius:999px;
+  color:var(--ivory);width:44px;height:44px;cursor:pointer;font-size:18px}
+#mobileMenu{display:none;position:fixed;inset:0;z-index:99;background:rgba(18,10,5,.98);
+  padding:110px 32px 40px;overflow-y:auto}
+#mobileMenu.open{display:block}
+#mobileMenu a{display:block;font-family:var(--serif);font-size:40px;text-decoration:none;
+  padding:12px 0;border-bottom:1px solid var(--line)}
+#mobileMenu a small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--gold2);margin-top:2px}
+
+/* ============ rotating orbit showcase ============
+   Fixed centre, cards orbit it as you scroll. Cards are always
+   front-facing (never back-facing), so every photo stays painted
+   at every angle and text is never mirrored. No angle readout. */
+.film{height:100vh;height:100svh;position:relative;background:#0d0703}
+.film.pin-active{height:330vh;height:330svh}
+.stage{position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;z-index:2;contain:layout paint;
+  overflow:hidden;background:#0d0703;touch-action:pan-y;--rx:min(23.5vw,340px);
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+@media(pointer:fine){.stage{cursor:grab}.stage.swiping{cursor:grabbing}}
+/* while the ring is being turned by hand: cheaper shadows, promoted
+   movers only — no repaint-heavy layers repainting under the cards */
+.stage.swiping .orbit-card{box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.stage.swiping .caption{box-shadow:none;will-change:transform,opacity}
+.stage.swiping .ghost{will-change:transform}
+.orbit-card{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+html,body{overscroll-behavior-x:none}
+/* swipe-to-turn hint — mobile only, fades after the first swipe */
+.swipe-hint{display:none}
+@media(max-width:900px){
+  .swipe-hint{display:flex;align-items:center;gap:10px;position:absolute;z-index:9;
+    left:50%;top:68px;transform:translateX(-50%);pointer-events:none;white-space:nowrap;
+    padding:7px 14px;border-radius:999px;border:1px solid rgba(231,201,138,.55);
+    background:rgba(16,9,4,.88);color:var(--gold2);font-size:11px;font-weight:800;
+    letter-spacing:.18em;text-indent:.18em;text-transform:uppercase;
+    transition:opacity .5s ease}
+  .swipe-hint span{display:inline-block;animation:swipeNudge 1.6s ease-in-out infinite}
+  .swipe-hint span:last-child{animation-delay:.8s}
+  .swipe-hint.off{opacity:0}
+}
+@keyframes swipeNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-3px)}}
+.swipe-hint span:last-child{animation-name:swipeNudgeR}
+@keyframes swipeNudgeR{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+.stage.pinned{position:fixed;inset:0}
+.stage.after{top:auto;bottom:0}
+.orbit-bg{position:absolute;inset:0;z-index:0;overflow:hidden;background:#0d0703}
+.orbit-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;
+  filter:brightness(.5) saturate(1.05);will-change:transform;background:#211409}
+.orbit-bg .shade{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(90deg,rgba(13,7,3,.9) 0%,rgba(13,7,3,.5) 42%,rgba(13,7,3,.12) 74%),
+  linear-gradient(0deg,rgba(13,7,3,.94),transparent 40%),
+  linear-gradient(180deg,rgba(13,7,3,.66),transparent 26%)}
+.orbit{position:absolute;inset:0;z-index:3;perspective:1200px;pointer-events:none}
+.orbit-ring{position:absolute;left:68%;top:60%;width:calc(var(--rx)*2 + 190px);height:190px;
+  transform:translate(-50%,-50%) rotate(-3deg);border:1px solid rgba(231,201,138,.4);
+  border-radius:50%;box-shadow:0 0 60px rgba(201,163,92,.14) inset,0 24px 60px rgba(0,0,0,.45)}
+.orbit-ring::after{content:"";position:absolute;inset:14px 26px;border-radius:50%;
+  border:1px dashed rgba(231,201,138,.28)}
+.orbit-floor{position:absolute;left:68%;top:63%;width:min(560px,58vw);height:120px;
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(231,201,138,.22),transparent 70%)}
+.orbit-card{position:absolute;left:68%;top:45%;width:clamp(230px,21vw,305px);
+  height:min(460px,62svh);border-radius:26px;overflow:hidden;isolation:isolate;
+  border:1px solid rgba(231,201,138,.45);background:linear-gradient(160deg,#3a2812,#150d07);
+  box-shadow:0 34px 80px rgba(0,0,0,.62);will-change:transform,opacity;
+  transform:translate(-50%,-50%)}
+.orbit-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transition:opacity .45s ease;background:#211409}
+.orbit-card img.loaded{opacity:1}
+.orbit-card .card-shade{position:absolute;inset:0;z-index:2;background:#0a0502;opacity:0;pointer-events:none}
+.orbit-card .card-txt{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:20px 22px;
+  background:linear-gradient(0deg,rgba(10,5,2,.97) 8%,rgba(10,5,2,.72) 52%,transparent 88%)}
+.orbit-card .card-txt small{display:block;font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;font-weight:800;color:var(--gold2);
+  text-shadow:0 1px 8px rgba(0,0,0,.9)}
+.orbit-card .card-txt b{display:block;font-family:var(--serif);font-weight:600;
+  font-size:clamp(29px,2.6vw,38px);line-height:1.02;margin-top:5px;color:#fff8ea;
+  text-shadow:0 2px 14px rgba(0,0,0,.85)}
+.orbit-card.front{border-color:rgba(231,201,138,.9)}
+/* static orbit pose before JS / without JS — never a blank stack */
+.orbit-card:nth-child(4){transform:translate(calc(-50% + var(--rx)),-52%) scale(.79);opacity:.82}
+.orbit-card:nth-child(5){transform:translate(calc(-50% + var(--rx)*.59),-58%) scale(.62);opacity:.5}
+.orbit-card:nth-child(6){transform:translate(calc(-50% - var(--rx)*.59),-58%) scale(.62);opacity:.5}
+.orbit-card:nth-child(7){transform:translate(calc(-50% - var(--rx)),-52%) scale(.79);opacity:.82}
+.rays{position:absolute;inset:-25% -10%;z-index:1;pointer-events:none;opacity:.55;will-change:transform;
+  background:repeating-linear-gradient(104deg,transparent 0 130px,rgba(255,214,150,.05) 150px 205px,transparent 230px 360px)}
+.ghost{position:absolute;z-index:1;left:68%;top:7%;font-family:var(--serif);font-weight:700;
+  font-size:clamp(96px,16vw,240px);line-height:.8;color:transparent;white-space:nowrap;
+  pointer-events:none;-webkit-text-stroke:1px rgba(231,201,138,.32);letter-spacing:.04em;
+  will-change:transform,opacity}
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.grain{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.vignette{position:absolute;inset:0;z-index:6;pointer-events:none;
+  background:radial-gradient(115% 100% at 50% 46%,transparent 54%,rgba(5,2,0,.6) 100%)}
+.caption{position:absolute;z-index:8;left:clamp(22px,5vw,84px);bottom:6.5vh;
+  max-width:min(540px,42vw);opacity:0;visibility:hidden;will-change:transform,opacity}
+.caption .label{color:var(--gold2);display:flex;align-items:center;gap:14px}
+.caption .label::before{content:"";width:46px;height:1px;background:var(--gold);flex:none}
+.caption h1,.caption h2{font-family:var(--serif);font-weight:600;
+  font-size:clamp(48px,5.6vw,86px);line-height:.94;margin:16px 0 14px;
+  letter-spacing:-.01em;text-shadow:0 3px 26px rgba(0,0,0,.75)}
+.caption h1 em,.caption h2 em{font-style:italic;color:var(--gold2)}
+.caption .line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.caption .line>span{display:block;will-change:transform}
+.caption p{font-size:clamp(16px,1.5vw,17.5px);line-height:1.7;color:var(--linen);max-width:440px;
+  text-shadow:0 2px 18px rgba(0,0,0,.85)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;
+  padding:10px 16px;font-size:12.5px;font-weight:700;letter-spacing:.04em;background:rgba(16,9,4,.88)}
+.dot-live{width:8px;height:8px;border-radius:50%;background:#9dc08a;flex:none}
+.dot-live.closed{background:#d08a7a}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;
+  cursor:pointer;border-radius:999px;padding:15px 30px;font-size:12.5px;letter-spacing:.2em;
+  text-transform:uppercase;font-weight:800;border:1px solid var(--gold);
+  transition:background .3s,color .3s,transform .3s}
+.btn.solid{background:var(--gold);color:var(--espresso)}
+.btn.solid:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn.ghostb{background:rgba(21,13,7,.45);color:var(--ivory)}
+.btn.ghostb:hover{border-color:var(--gold2);color:var(--gold2)}
+.scroll-hint{position:absolute;z-index:9;right:clamp(22px,5vw,84px);bottom:24px;
+  text-align:center;color:var(--linen);font-size:10.5px;letter-spacing:.36em;text-indent:.36em;
+  text-transform:uppercase;white-space:nowrap;transition:opacity .4s;pointer-events:none}
+.scroll-hint i{display:block;width:1px;height:38px;margin:10px auto 0;
+  background:linear-gradient(var(--gold),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(.3);transform-origin:top}55%{transform:scaleY(1)}
+  100%{transform:scaleY(.3);transform-origin:top}}
+.scroll-hint.off{opacity:0}
+.rail{position:absolute;z-index:9;right:clamp(8px,2.2vw,30px);top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column}
+.rail button{width:44px;height:44px;background:none;border:0;cursor:pointer;display:grid;place-items:center}
+.rail button span{width:7px;height:7px;border-radius:50%;border:1px solid var(--gold2);
+  transition:transform .3s,background .3s;display:block}
+.rail button.on span{background:var(--gold);transform:scale(1.6)}
+
+
+/* marquee */
+.marquee{overflow:hidden;background:#0d0703;border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);padding:14px 0;white-space:nowrap}
+.marquee-track{display:inline-flex;animation:marquee 36s linear infinite;will-change:transform}
+.marquee.paused .marquee-track{animation-play-state:paused}
+.marquee span{font-family:var(--serif);font-style:italic;font-size:clamp(24px,3.4vw,42px);
+  color:var(--linen);padding:0 26px;display:inline-flex;align-items:center;gap:52px}
+.marquee span::after{content:"✦";font-size:15px;color:var(--gold);font-style:normal}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+@media(max-width:900px){
+  .stage{--rx:min(32vw,126px)}
+  /* mobile perf: no animated grain/rays layers, no photo filters,
+     no will-change layer pile-up — cards are the only movers */
+  .grain,.rays{display:none}
+  .orbit-bg img{object-position:50% 30%;filter:none;will-change:auto}
+  .sp-photo img{filter:none}
+  .sp-flash{width:92vmin;height:92vmin}
+  .sp-steam{display:none}
+  .caption,.caption .line>span,.ghost,#scrollProgress{will-change:auto}
+  .orbit-bg .shade{background:
+    linear-gradient(0deg,rgba(13,7,3,.97) 0%,rgba(13,7,3,.55) 52%,rgba(13,7,3,.18) 78%),
+    linear-gradient(180deg,rgba(13,7,3,.72),transparent 26%)}
+  .orbit-card{left:50%;top:27%;width:min(45vw,180px);height:min(204px,29svh);
+    border-radius:20px;box-shadow:0 16px 38px rgba(0,0,0,.55)}
+  .orbit-card .card-txt{padding:16px 18px}
+  .orbit-card .card-txt small{font-size:11.5px;letter-spacing:.16em}
+  .orbit-card .card-txt{padding:14px 16px}
+  .orbit-card .card-txt b{font-size:27px;letter-spacing:-.01em}
+  .orbit-ring{left:50%;top:36.5%;width:calc(var(--rx)*2 + 120px);height:112px;
+    box-shadow:none}
+  .orbit-floor{left:50%;top:38.5%;width:82vw;height:80px}
+  .ghost{left:50%;top:11%;font-size:20vw}
+  /* caption sits on its own solid dark scrim panel, in the clear
+     zone below the orbit card and above the action bar */
+  .caption{left:12px;right:12px;max-width:none;
+    bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    padding:16px 18px 18px;border-radius:24px;
+    background:linear-gradient(180deg,rgba(24,14,7,.97),rgba(13,7,3,.99) 42%);
+    border:1px solid rgba(231,201,138,.4);
+    box-shadow:0 16px 40px rgba(0,0,0,.5)}
+  .caption .label{font-size:12px;letter-spacing:.2em;color:var(--gold2)}
+  .caption .label::before{width:30px}
+  .caption h1,.caption h2{font-size:clamp(41px,11.2vw,52px);margin:9px 0 7px;
+    color:#fff8ea;text-shadow:none}
+  .caption p{font-size:15.5px;line-height:1.55;max-width:none;color:#f5ecdb;
+    text-shadow:none}
+  .caption .hero-meta{margin-top:13px}
+  .caption .hero-meta .pill{font-size:13px;padding:10px 15px}
+  .caption .hero-meta .pill:nth-child(n+2){display:none}
+  .caption .cta-row{margin-top:14px;flex-wrap:nowrap;gap:10px}
+  .caption .cta-row .btn{flex:1 1 0;min-width:0;white-space:nowrap;min-height:50px;
+    padding:14px 6px;font-size:12px;letter-spacing:.07em}
+  .caption .hint-line{display:none}
+  .rail{right:0;top:27%}
+  .scroll-hint{display:none}
+  .sp-name{font-size:clamp(84px,25vw,120px)}
+  .sp-eyebrow{font-size:clamp(20px,6.4vw,30px);letter-spacing:.26em;text-indent:.26em}
+  .sp-sub{font-size:13px;letter-spacing:.4em;text-indent:.4em}
+  #splashSkip{font-size:11px;letter-spacing:.3em;text-indent:.3em}
+  .label{letter-spacing:.22em}
+  .sig .txt{padding:22px}
+  .sig h3{font-size:36px}
+  .dish h4{font-size:26px}
+  .dish p{font-size:15px}
+  .tabs button{font-size:12.5px;padding:12px 18px}
+  .sec-head p{font-size:16.5px}
+  .rev p{font-size:25px}
+  .mobile-bar a{font-size:12.5px;padding:14px 4px}
+}
+@media(max-width:900px) and (max-height:820px){
+  .orbit-card{top:25.5%;height:min(186px,26.5svh)}
+  .orbit-ring{top:34%}.orbit-floor{top:36%}
+  .ghost{top:10%}
+  .caption{padding:14px 18px 16px;
+    bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .caption h1,.caption h2{font-size:40px;margin:8px 0 6px}
+  .caption p{font-size:15px;line-height:1.52}
+  .caption .hero-meta{margin-top:10px}
+  .caption .cta-row{margin-top:11px}
+  .caption .cta-row .btn{min-height:48px;padding:12px 6px}
+  .rail{top:24%}
+}
+@media(max-width:900px) and (max-height:700px){
+  .swipe-hint{top:39%}
+  .orbit-card{top:24%;height:min(168px,25svh)}
+  .orbit-card .card-txt b{font-size:26px}
+  .orbit-ring{top:32%}.orbit-floor{top:34%}
+  .caption{padding:14px 18px 16px;
+    bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .caption h1,.caption h2{font-size:36px;margin:7px 0 5px}
+  .caption p{line-height:1.45}
+  .caption:has(.cta-row) .hero-meta{display:none}
+  .caption .cta-row{margin-top:10px}
+  .caption .cta-row .btn{min-height:46px}
+  .rail{top:25%}
+}
+
+/* ============ sections ============ */
+section.block{padding:clamp(52px,7.5vw,96px) clamp(20px,6vw,92px);position:relative}
+#gallery{padding-bottom:26px}
+#reviews{padding-top:26px}
+.light{background:var(--paper);color:var(--ink)}
+.light .label{color:#9a742f}
+.dark{background:radial-gradient(110% 90% at 85% 0%,#2e1c0d,var(--espresso) 60%)}
+.sec-head{max-width:820px;margin-bottom:clamp(30px,4.5vw,48px)}
+.sec-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(42px,6.4vw,82px);
+  line-height:.98;margin:16px 0 14px;text-wrap:balance}
+.sec-head h2 em{font-style:italic;color:var(--gold)}
+.light .sec-head h2 em{color:#9a742f}
+.sec-head p{font-size:16.5px;line-height:1.7;opacity:.82;max-width:620px}
+.reveal.in{animation:riseIn .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes riseIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+
+/* signatures */
+.sig-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+.sig{position:relative;border-radius:22px;overflow:hidden;min-height:340px;
+  text-decoration:none;color:var(--ivory);isolation:isolate}
+.sig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.sig:hover img{transform:scale(1.06)}
+.sig::after{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(0deg,rgba(14,8,3,.96) 6%,rgba(14,8,3,.55) 46%,rgba(14,8,3,.05) 72%)}
+.sig .txt{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:26px}
+.sig h3{font-family:var(--serif);font-size:clamp(28px,3.4vw,42px);font-weight:600;line-height:1.02}
+.sig p{color:#f7ecd6;font-size:15.5px;text-shadow:0 1px 10px rgba(0,0,0,.8);line-height:1.6;margin-top:8px;max-width:400px}
+.sig .price{margin-top:14px;display:inline-block;border:1px solid var(--gold);color:var(--gold2);
+  border-radius:999px;padding:9px 16px;font-size:13px;font-weight:800;letter-spacing:.08em;
+  background:rgba(13,7,3,.82)}
+.sig.a{grid-column:span 7;min-height:460px}.sig.b{grid-column:span 5;min-height:460px}
+.sig.c,.sig.d,.sig.e{grid-column:span 4}
+
+/* menu */
+.menu-tools{display:flex;flex-wrap:wrap;gap:14px;align-items:center;
+  justify-content:space-between;margin-bottom:28px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{border:1px solid var(--line-d);background:transparent;color:var(--ink);
+  border-radius:999px;padding:11px 20px;cursor:pointer;font-size:12px;letter-spacing:.16em;
+  text-transform:uppercase;font-weight:800;transition:background .3s,color .3s}
+.tabs button.on,.tabs button:hover{background:var(--ink);color:var(--gold2);border-color:var(--ink)}
+.search{display:flex;align-items:center;gap:10px;border:1px solid var(--line-d);
+  border-radius:999px;padding:0 18px;background:rgba(255,255,255,.5)}
+.search input{border:0;background:none;outline:none;height:48px;width:190px;
+  color:var(--ink);font-size:16px}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(36px,6vw,90px)}
+.dish{display:flex;gap:16px;align-items:baseline;padding:19px 0;border-bottom:1px solid var(--line-d)}
+.dish h4{font-family:var(--serif);font-size:25px;font-weight:600;line-height:1.1}
+.dish p{font-size:14px;line-height:1.55;color:var(--muted);margin-top:4px}
+.dish .leader{flex:1;border-bottom:1px dotted rgba(154,116,47,.55);
+  transform:translateY(-5px);min-width:24px}
+.dish .pr{font-weight:800;color:#9a742f;white-space:nowrap;font-size:15px}
+.dish .pr.ask{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.tag{display:inline-block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:800;
+  border:1px solid rgba(176,84,54,.55);color:#a04a2e;border-radius:999px;
+  padding:3px 9px;margin-left:8px;vertical-align:3px}
+.menu-note{margin-top:26px;font-size:13.5px;color:var(--muted);line-height:1.7}
+.empty{grid-column:1/-1;text-align:center;padding:54px 0;font-family:var(--serif);
+  font-size:30px;font-style:italic;color:var(--muted)}
+
+/* story / gallery */
+.story{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,6vw,80px);align-items:center}
+.story .ph{position:relative;border-radius:26px;overflow:hidden;min-height:520px}
+.story .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.story .ph figcaption{position:absolute;left:20px;bottom:20px;z-index:2;
+  background:rgba(16,9,4,.93);border:1px solid var(--line);border-radius:16px;
+  padding:16px 20px;color:var(--ivory)}
+.story .ph figcaption b{font-family:var(--serif);font-size:30px;color:var(--gold2)}
+.story ul{list-style:none;margin-top:28px}
+.story li{display:flex;gap:16px;padding:16px 0;border-top:1px solid var(--line);
+  line-height:1.65;font-size:15.5px;color:var(--linen)}
+.story li b{color:var(--ivory)}
+.story li .n{font-family:var(--serif);font-style:italic;color:var(--gold2);font-size:22px;line-height:1.2}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gallery button{border:0;padding:0;border-radius:18px;overflow:hidden;cursor:pointer;
+  position:relative;aspect-ratio:4/5;background:var(--espresso2)}
+.gallery button:nth-child(1){grid-column:span 2;aspect-ratio:auto}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.16,1,.3,1)}
+.gallery button:hover img{transform:scale(1.07)}
+.gallery span{position:absolute;left:12px;bottom:12px;color:#fff8ea;font-size:12px;
+  letter-spacing:.14em;text-transform:uppercase;font-weight:800;
+  background:rgba(14,8,3,.82);border:1px solid rgba(231,201,138,.35);
+  border-radius:999px;padding:7px 13px}
+
+/* reviews */
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.rev{border:1px solid var(--line-d);border-radius:22px;padding:30px;background:rgba(255,255,255,.4)}
+.rev .stars{color:#b98a35;letter-spacing:.3em;font-size:15px}
+.rev p{font-family:var(--serif);font-size:24px;line-height:1.35;margin:16px 0}
+.rev small{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);font-weight:700}
+
+/* reserve + visit */
+.two,.story{min-width:0}
+.two>* ,.story>*{min-width:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px)}
+form.card{border:1px solid var(--line);border-radius:26px;padding:clamp(24px,4vw,40px);
+  background:rgba(245,236,219,.04)}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:11px;letter-spacing:.28em;text-transform:uppercase;
+  font-weight:800;color:var(--gold2);margin-bottom:8px}
+.field input,.field select,.field textarea{width:100%;background:rgba(21,13,7,.55);
+  border:1px solid var(--line);border-radius:14px;color:var(--ivory);
+  padding:14px 16px;min-height:50px;font-size:16px}
+.field textarea{min-height:86px;resize:vertical}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.frow>*{min-width:0}
+#reserveText{width:100%;background:rgba(245,236,219,.07);border:1px dashed var(--line);
+  border-radius:14px;color:var(--linen);padding:16px;min-height:118px;
+  font-size:14.5px;line-height:1.65;resize:vertical}
+.toast{margin-top:14px;font-size:14px;color:var(--gold2);min-height:20px}
+.hours{width:100%;border-collapse:collapse;font-size:15.5px}
+.hours td{padding:12px 0;border-bottom:1px solid var(--line);color:var(--linen)}
+.hours td:last-child{text-align:right;font-weight:700;color:var(--ivory)}
+.hours tr.today td{color:var(--gold2)}
+.visit-line{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);
+  line-height:1.65;color:var(--linen);font-size:15.5px}
+.visit-line b{color:var(--ivory);min-width:104px;font-size:11px;letter-spacing:.26em;
+  text-transform:uppercase;padding-top:4px}
+.visit-line a{color:var(--gold2);font-weight:700;text-decoration:none}
+/* static map panel — baked-in image, never a blank embed */
+.mapwrap{margin-top:24px;border-radius:22px;overflow:hidden;border:1px solid var(--line);
+  background:var(--espresso2);color:var(--ivory)}
+.mapwrap .map-link{display:block;position:relative;text-decoration:none;color:var(--ivory);
+  background:radial-gradient(120% 140% at 50% 40%,#3a2812 0%,var(--espresso2) 62%,var(--espresso) 100%)}
+.mapwrap .map-link img{width:100%;height:300px;object-fit:cover;object-position:50% 50%;
+  filter:saturate(.82) brightness(.92) sepia(.18)}
+.mapwrap .map-shade{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(21,13,7,.55),rgba(21,13,7,0) 38%,rgba(21,13,7,0) 72%,rgba(21,13,7,.45))}
+.mapwrap .map-chip{position:absolute;top:16px;left:16px;max-width:calc(100% - 32px);
+  background:rgba(21,13,7,.88);border:1px solid var(--line);border-radius:16px;
+  padding:12px 16px;pointer-events:none}
+.mapwrap .map-chip b{display:block;font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.15}
+.mapwrap .map-chip b em{font-style:italic;color:var(--gold2)}
+.mapwrap .map-chip span{display:block;margin-top:3px;font-size:12.5px;line-height:1.5;color:var(--linen)}
+.mapwrap .map-pin{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;
+  border-radius:50%;background:var(--gold2);border:3px solid var(--espresso);
+  box-shadow:0 0 0 2px var(--gold),0 10px 24px rgba(0,0,0,.55);pointer-events:none}
+.mapwrap .map-pin::after{content:"";position:absolute;inset:-16px;border-radius:50%;
+  border:1.5px solid rgba(231,201,138,.75);animation:mapPulse 2.4s ease-out infinite}
+@keyframes mapPulse{0%{transform:scale(.45);opacity:.9}100%{transform:scale(1.25);opacity:0}}
+@media(prefers-reduced-motion:reduce){.mapwrap .map-pin::after{animation:none;opacity:.5}}
+.mapwrap .map-bar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+  padding:18px 20px;background:linear-gradient(180deg,var(--espresso2),var(--espresso))}
+.mapwrap .map-bar p{margin:0;font-size:14.5px;line-height:1.6;color:var(--linen);min-width:0}
+.mapwrap .map-bar p b{color:var(--ivory)}
+.mapwrap .map-bar .btn{flex:none}
+.map-credit{margin-top:10px;font-size:11.5px}
+.map-credit a{color:var(--linen);opacity:.7;text-decoration:none}
+.map-credit a:hover{text-decoration:underline}
+@media(max-width:560px){
+  .mapwrap .map-link img{height:260px}
+  .mapwrap .map-bar{flex-direction:column;align-items:stretch}
+  .mapwrap .map-bar .btn{text-align:center;justify-content:center}
+}
+.faq details{border-top:1px solid var(--line-d);padding:6px 0}
+.faq summary{cursor:pointer;font-family:var(--serif);font-size:27px;font-weight:600;
+  padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:#9a742f;flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq p{line-height:1.75;color:var(--muted);padding:0 0 20px;max-width:720px;font-size:15.5px}
+footer{padding:52px clamp(20px,6vw,92px) 56px;text-align:center;background:var(--espresso)}
+footer .big{font-family:var(--serif);font-size:clamp(46px,9vw,118px);line-height:.95;font-weight:600}
+footer .big em{font-style:italic;color:var(--gold2)}
+footer p{color:var(--linen);opacity:.78;line-height:1.8;margin-top:18px;font-size:14px}
+footer a{color:var(--gold2)}
+.mobile-bar{display:none}
+
+/* lightbox */
+#lightbox{position:fixed;inset:0;z-index:150;background:rgba(12,7,3,.97);
+  display:none;place-items:center;padding:24px}
+#lightbox.open{display:grid}
+#lightbox figure{max-width:min(1000px,94vw);text-align:center}
+#lightbox img{max-height:78vh;max-height:78svh;width:auto;margin:0 auto;border-radius:18px}
+#lightbox figcaption{margin-top:16px;font-family:var(--serif);font-size:28px;
+  font-style:italic;color:var(--gold2)}
+.lb-btn{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(21,13,7,.8);color:var(--ivory);
+  font-size:22px;cursor:pointer}
+#lbPrev{left:16px}#lbNext{right:16px}
+#lbClose{position:absolute;top:18px;right:18px;width:52px;height:52px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(21,13,7,.8);color:var(--ivory);
+  font-size:20px;cursor:pointer}
+
+@media(max-width:900px){
+  .nav-links{display:none}
+  #burger{display:block}
+  .call-btn{display:none}
+  .brand b{font-size:19px;white-space:nowrap}
+  .brand small{letter-spacing:.2em;font-size:8.5px;white-space:nowrap}
+  .brand .mark{width:36px;height:36px;font-size:19px}
+  .sig.a,.sig.b,.sig.c,.sig.d,.sig.e{grid-column:span 12;min-height:330px}
+  .menu-grid{grid-template-columns:1fr}
+  .story,.two{grid-template-columns:minmax(0,1fr)}
+  .visit-line b{min-width:82px}
+  .hours td{font-size:14px}
+  .story .ph{min-height:380px}
+  .gallery{grid-template-columns:1fr 1fr}
+  .gallery button:nth-child(1){grid-column:span 2;aspect-ratio:16/10}
+  .rev-grid{grid-template-columns:1fr}
+  .search{width:100%}.search input{flex:1;width:auto}
+  footer{padding-bottom:calc(120px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .mobile-bar{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:12px;right:12px;z-index:90;
+    bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:rgba(24,14,7,.96);border:1px solid var(--line);border-radius:999px;padding:6px}
+  .mobile-bar a{text-decoration:none;text-align:center;padding:13px 4px;font-size:11.5px;
+    letter-spacing:.16em;text-transform:uppercase;font-weight:800;border-radius:999px;min-height:44px}
+  .mobile-bar a:first-child{background:var(--gold);color:var(--espresso)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  #splash{display:none}
+  .marquee-track,.scroll-hint i,.swipe-hint span{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .sig img,.gallery img{transition:none}
+}
+</style>
+<noscript><style>#splash{display:none}.reveal{opacity:1;transform:none}.cap-first{opacity:1;visibility:visible}.orbit-card img{opacity:1}</style></noscript>
+</head>
+<body>
+
+<!-- SPLASH : real photo fills the screen, shocks down, name lands -->
+<div id="splash" role="presentation" aria-hidden="true">
+  <div class="sp-shake">
+    <div class="sp-photo">
+      <img src="__IMG0__" srcset="__IMG1__ 640w, __IMG0__ 900w"
+           sizes="100vw" width="900" height="1233" alt="" fetchpriority="high" decoding="async">
+    </div>
+    <div class="sp-flash"></div>
+    <div class="sp-shock"></div>
+    <div class="sp-shock s2"></div>
+    <span class="sp-steam" style="left:calc(50% - 150px);animation-delay:1.51s"></span>
+    <span class="sp-steam" style="left:calc(50% - 70px);animation-delay:1.61s"></span>
+    <span class="sp-steam" style="left:calc(50% + 10px);animation-delay:1.47s"></span>
+    <span class="sp-steam" style="left:calc(50% + 80px);animation-delay:1.67s"></span>
+    <div class="sp-name-wrap">
+      <div class="sp-eyebrow">The Cafe by</div>
+      <div class="sp-name"><span style="animation-delay:1.53s">T</span><span style="animation-delay:1.6s">i</span><span style="animation-delay:1.67s">l</span><span style="animation-delay:1.74s">m</span><span style="animation-delay:1.81s">a</span></div>
+      <div class="sp-rule"></div>
+      <div class="sp-sub">Matugama · Bonjour</div>
+    </div>
+  </div>
+  <div id="splashSkip">Tap or scroll to enter</div>
+</div>
+<div id="scrollProgress" aria-hidden="true"></div>
+
+<nav id="nav" aria-label="Main">
+  <a class="brand" href="#top"><span class="mark">T</span><span><b>The Cafe by Tilma</b><small>Matugama · Est. with love</small></span></a>
+  <div class="nav-links">
+    <a href="#signatures">Signatures</a><a href="#menu">La Carte</a><a href="#story">Story</a>
+    <a href="#gallery">Gallery</a><a href="#visit">Visit</a>
+  </div>
+  <a class="call-btn" href="tel:+94342040493">Call · 034 20 40 493</a>
+  <button id="burger" aria-label="Open menu" aria-expanded="false">☰</button>
+</nav>
+<div id="mobileMenu">
+  <a href="#signatures">Signatures<small>Les spécialités</small></a>
+  <a href="#menu">La Carte<small>The menu</small></a>
+  <a href="#story">Story<small>Notre histoire</small></a>
+  <a href="#gallery">Gallery<small>En images</small></a>
+  <a href="#reserve">Réserver<small>Book a table</small></a>
+  <a href="#visit">Visit<small>Find us in Matugama</small></a>
+  <a href="tel:+94342040493">Call us<small>034 20 40 493</small></a>
+</div>
+
+<!-- ============ ROTATING ORBIT · scroll turns the ring ============ -->
+<header class="film" id="top" aria-label="The Cafe by Tilma — scroll to turn through our signatures">
+  <div class="stage" id="stage">
+    <div class="orbit-bg" aria-hidden="true">
+      <img id="orbitBg" src="__IMG11__" srcset="__IMG10__ 900w, __IMG11__ 1200w" sizes="100vw" width="1200" height="1200" alt="" loading="eager" decoding="async">
+      <div class="shade"></div>
+    </div>
+    <div class="rays" id="rays" aria-hidden="true"></div>
+    <div class="ghost" id="ghost" aria-hidden="true">TILMA</div>
+    <div class="orbit" id="orbit" aria-hidden="true">
+      <div class="orbit-ring"></div>
+      <div class="orbit-floor"></div>
+      <figure class="orbit-card front" data-card><img src="__IMG0__" srcset="__IMG1__ 640w, __IMG0__ 900w" sizes="(max-width:900px) 190px, 330px" width="900" height="1233" alt="" loading="eager" fetchpriority="high" decoding="async"><div class="card-shade"></div><figcaption class="card-txt"><small>Le Café</small><b>Cappuccino</b></figcaption></figure>
+      <figure class="orbit-card" data-card><img src="__IMG3__" srcset="__IMG2__ 640w, __IMG3__ 900w" sizes="(max-width:900px) 190px, 330px" width="900" height="1350" alt="" loading="eager" decoding="async"><div class="card-shade"></div><figcaption class="card-txt"><small>La Pâtisserie</small><b>Baked Gold</b></figcaption></figure>
+      <figure class="orbit-card" data-card><img src="__IMG5__" srcset="__IMG4__ 640w, __IMG5__ 1000w" sizes="(max-width:900px) 190px, 330px" width="1000" height="1000" alt="" loading="eager" decoding="async"><div class="card-shade"></div><figcaption class="card-txt"><small>La Signature</small><b>Seafood Bucket</b></figcaption></figure>
+      <figure class="orbit-card" data-card><img src="__IMG7__" srcset="__IMG6__ 640w, __IMG7__ 900w" sizes="(max-width:900px) 190px, 330px" width="900" height="900" alt="" loading="eager" decoding="async"><div class="card-shade"></div><figcaption class="card-txt"><small>Le Bar</small><b>Strawberry Mojito</b></figcaption></figure>
+      <figure class="orbit-card" data-card><img src="__IMG9__" srcset="__IMG8__ 640w, __IMG9__ 800w" sizes="(max-width:900px) 190px, 330px" width="800" height="1200" alt="" loading="eager" decoding="async"><div class="card-shade"></div><figcaption class="card-txt"><small>Le Dessert</small><b>Gateau</b></figcaption></figure>
+    </div>
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <div class="caption left cap-first" data-cap>
+      <div class="label">Bonjour, Matugama</div>
+      <h1><span class="line"><span>Pour in</span></span><span class="line"><span><em>spirals.</em></span></span></h1>
+      <p>More than just a coffee shop — a little Parisian pause on the Kalutara road.<span class="hint-line"> Keep scrolling and watch our signatures turn around the table.</span></p>
+      <div class="hero-meta">
+        <span class="pill"><span class="dot-live" id="liveDot"></span><span id="liveText">Checking hours…</span></span>
+        <span class="pill">★ 4.8 · loved by guests</span>
+        <span class="pill">Open daily 7 AM – 10 PM</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn solid" href="#menu">Explore La Carte</a>
+        <a class="btn ghostb" href="#reserve">Réserver une table</a>
+      </div>
+    </div>
+
+    <div class="caption left" data-cap>
+      <div class="label">La Pâtisserie</div>
+      <h2><span class="line"><span>Baked gold,</span></span><span class="line"><span><em>every morning.</em></span></span></h2>
+      <p>Gateaux, cloud cake and cookies from our own bakery counter — lemon, white forest and chocolate, sliced to order beside your cappuccino.</p>
+      <div class="hero-meta"><span class="pill">Coffee Time Combo · Rs. 750</span></div>
+    </div>
+
+    <div class="caption left" data-cap>
+      <div class="label">La Signature</div>
+      <h2><span class="line"><span>The bucket</span></span><span class="line"><span><em>everyone shares.</em></span></span></h2>
+      <p>Our famous seafood bucket — prawns, crab and corn in a glossy, spiced sauce, with rice, roast paan and pol sambol for the table.</p>
+      <div class="hero-meta"><span class="pill">For two · Rs. 4,490</span><span class="pill">For four · Rs. 8,890</span></div>
+    </div>
+
+    <div class="caption left" data-cap>
+      <div class="label">Le Bar à Mocktails</div>
+      <h2><span class="line"><span>Strawberry,</span></span><span class="line"><span><em>mint &amp; dusk.</em></span></span></h2>
+      <p>Strawberry mojitos, bubble tea and coolers from the mocktail bar — then a frame of pool upstairs as the evening settles in.</p>
+      <div class="hero-meta"><span class="pill">Mocktail bar</span><span class="pill">Pool table</span><span class="pill">Lounge sofas</span></div>
+    </div>
+
+    <div class="caption left" data-cap>
+      <div class="label">Le Dessert</div>
+      <h2><span class="line"><span>Save room</span></span><span class="line"><span><em>for gateau.</em></span></span></h2>
+      <p>Lemon, white forest and chocolate gateau, cloud cake and watalappan — the sweetest turn of the table.</p>
+      <div class="hero-meta"><span class="pill">Baked in-house</span><span class="pill">Celebration cakes</span></div>
+    </div>
+
+    <div class="caption left" data-cap>
+      <div class="label">Bienvenue chez Tilma</div>
+      <h2><span class="line"><span>Good food.</span></span><span class="line"><span><em>Great memories.</em></span></span></h2>
+      <p>Full circle, back to coffee. Find us at No. 129, Kalutara–Matugama Road — come for coffee, stay for the celebration.</p>
+      <div class="cta-row">
+        <a class="btn solid" href="tel:+94342040493">Call 034 20 40 493</a>
+        <a class="btn ghostb" href="https://www.google.com/maps/dir/?api=1&amp;destination=6.522385,80.110317" target="_blank" rel="noopener">Get directions</a>
+      </div>
+    </div>
+
+    <div class="rail" id="rail" aria-label="Showcase"></div>
+    <div class="swipe-hint" id="swipeHint" aria-hidden="true"><span>←</span>Swipe to turn<span>→</span></div>
+    <div class="scroll-hint" id="scrollHint">Scroll or drag — watch it turn<i></i></div>
+  </div>
+</header>
+
+<div class="marquee" id="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+<!-- ============ SIGNATURES ============ -->
+<section class="block dark" id="signatures">
+  <div class="sec-head reveal">
+    <div class="label gold">Les spécialités de la maison</div>
+    <h2>Made to be<br><em>remembered.</em></h2>
+    <p>The plates Matugama talks about — from the sharing bucket to the combo that pairs a cappuccino with gateau and cookies.</p>
+  </div>
+  <div class="sig-grid">
+    <a class="sig a reveal" href="#menu">
+      <img src="__IMG5__" srcset="__IMG4__ 640w, __IMG5__ 1000w"
+           sizes="(max-width:900px) 100vw, 58vw" width="1000" height="1000"
+           alt="Seafood bucket with prawns, crab and corn" loading="lazy" decoding="async">
+      <div class="txt"><div class="label gold">La Signature</div><h3>Seafood Bucket</h3>
+      <p>Prawns, crab, mussels and corn in a rich spiced sauce — a spectacle for the middle of the table.</p>
+      <span class="price">2 persons Rs. 4,490 · 4 persons Rs. 8,890</span></div></a>
+    <a class="sig b reveal" href="#menu">
+      <img src="__IMG0__" srcset="__IMG1__ 640w, __IMG0__ 900w"
+           sizes="(max-width:900px) 100vw, 42vw" width="900" height="1233"
+           alt="Cappuccino with rosetta latte art" loading="lazy" decoding="async">
+      <div class="txt"><div class="label gold">L'heure du café</div><h3>Coffee Time Combo</h3>
+      <p>Cappuccino or hot chocolate, a slice of gateau and two cookies. The perfect pairing for your day.</p>
+      <span class="price">Rs. 750</span></div></a>
+    <a class="sig c reveal" href="#menu">
+      <img src="__IMG9__" srcset="__IMG8__ 640w, __IMG9__ 800w" sizes="(max-width:900px) 100vw, 34vw" width="800" height="1200" alt="A slice of layered chocolate gateau" loading="lazy" decoding="async">
+      <div class="txt"><h3>Gateaux &amp; Cloud Cake</h3>
+      <p>Lemon, white forest and chocolate gateau from the pastry counter.</p></div></a>
+    <a class="sig d reveal" href="#menu">
+      <img src="__IMG7__" srcset="__IMG6__ 640w, __IMG7__ 900w" sizes="(max-width:900px) 100vw, 34vw" width="900" height="900" alt="Strawberry mojito mocktail" loading="lazy" decoding="async">
+      <div class="txt"><h3>Strawberry Mojito</h3>
+      <p>Fresh berries, mint and lime over crushed ice — zero proof, all theatre.</p></div></a>
+    <a class="sig e reveal" href="#menu">
+      <img src="__IMG12__" srcset="__IMG13__ 760w, __IMG12__ 1200w" sizes="(max-width:900px) 100vw, 34vw" width="1200" height="675" alt="Nasi goreng with a fried egg" loading="lazy" decoding="async">
+      <div class="txt"><h3>Nasi Goreng &amp; Rice</h3>
+      <p>Smoky wok rice, fried egg and chicken skewer — a house favourite at lunch and dinner.</p></div></a>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section class="block light" id="menu">
+  <div class="sec-head reveal">
+    <div class="label">La Carte</div>
+    <h2>Choose your<br><em>little ceremony.</em></h2>
+    <p>Search the menu or browse by course. Prices shown are from our published specials — please confirm the latest price by phone when you order.</p>
+  </div>
+  <div class="menu-tools reveal">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Menu categories"></div>
+    <label class="search"><span aria-hidden="true">⌕</span><input id="menuSearch" type="search" placeholder="Search the menu…" aria-label="Search the menu"></label>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+  <p class="menu-note">“Ask in café” items change with the day's bake and catch. Call <a href="tel:+94342040493"><b>034 20 40 493</b></a> for today's specials, party packs and seasonal menus — Halloween and Christmas couple packs return each year.</p>
+</section>
+
+<!-- ============ STORY ============ -->
+<section class="block dark" id="story">
+  <div class="story">
+    <figure class="ph reveal">
+      <img src="__IMG11__" width="1200" height="1200"
+           alt="Elegant café dining room with arched windows and warm lamps" loading="lazy" decoding="async">
+      <figcaption><b>4.8 ★</b><br><span class="label gold">Guest rating · Matugama</span></figcaption>
+    </figure>
+    <div class="reveal">
+      <div class="label gold">Notre histoire</div>
+      <h2 style="font-family:var(--serif);font-weight:600;font-size:clamp(42px,6vw,76px);line-height:.98;margin:16px 0 14px">New look, better vibes,<br><em style="color:var(--gold2)">same love.</em></h2>
+      <p style="line-height:1.75;color:var(--linen);font-size:16.5px">After our renovation, Tilma reopened as two storeys of glass and warm light on the Kalutara–Matugama road — part family restaurant, part bakery, part mocktail bar. The promise never changed: good food, good vibes, great memories.</p>
+      <ul>
+        <li><span class="n">i.</span><span><b>Family restaurant &amp; bakery</b> — rice meals, seafood specials and a pastry display baked for the day.</span></li>
+        <li><span class="n">ii.</span><span><b>Mocktail bar &amp; pool</b> — strawberry mojitos, bubble tea and a pool table for slow evenings.</span></li>
+        <li><span class="n">iii.</span><span><b>Celebrations</b> — birthdays, bride-to-be parties and seasonal specials, hosted upstairs and in the lounge.</span></li>
+      </ul>
+      <div class="cta-row"><a class="btn solid" href="#reserve">Plan a celebration</a><a class="btn ghostb" href="#gallery">See the room</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="block light" id="gallery">
+  <div class="sec-head reveal">
+    <div class="label">En images</div>
+    <h2>A feast,<br><em>first for the eyes.</em></h2>
+    <p>Tap any frame to view it large. Use ← → to wander the gallery.</p>
+  </div>
+  <div class="gallery" id="galleryGrid"></div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="block light" style="padding-top:0" id="reviews">
+  <div class="sec-head reveal">
+    <div class="label">Ce que disent nos invités</div>
+    <h2>Loved, at<br><em>4.8 stars.</em></h2>
+    <p>Themes from our guest reviews — the bucket, the calm, and the celebrations.</p>
+  </div>
+  <div class="rev-grid">
+    <article class="rev reveal"><div class="stars">★★★★★</div><p>“The seafood bucket was a spectacle — made exactly as requested, with pol sambol, rice, mojito and roast paan.”</p><small>Guest review · Seafood basket</small></article>
+    <article class="rev reveal"><div class="stars">★★★★★</div><p>“A beautiful, clean and calm place — and the Halloween burger and party night were unforgettable.”</p><small>Guest review · Halloween special</small></article>
+    <article class="rev reveal"><div class="stars">★★★★★</div><p>“Reasonable prices, kind service, and a lovely room for a bride-to-be celebration with friends.”</p><small>Guest review · Celebration</small></article>
+  </div>
+</section>
+
+<!-- ============ RESERVE + VISIT ============ -->
+<section class="block dark" id="reserve">
+  <div class="two">
+    <div class="reveal">
+      <div class="sec-head" style="margin-bottom:28px">
+        <div class="label gold">Réserver</div>
+        <h2>Save your<br><em>table.</em></h2>
+        <p>Tell us the occasion and we'll compose your reservation message — copy it, then call us to confirm. Nothing is sent until you say so.</p>
+      </div>
+      <form class="card" id="reserveForm">
+        <div class="frow">
+          <div class="field"><label for="rName">Your name</label><input id="rName" autocomplete="name" placeholder="e.g. Nimal Perera"></div>
+          <div class="field"><label for="rGuests">Guests</label><select id="rGuests"><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5 guests</option><option>6 guests</option><option>7–10 guests</option><option>Party of 10+</option></select></div>
+        </div>
+        <div class="frow">
+          <div class="field"><label for="rDate">Date</label><input id="rDate" type="date"></div>
+          <div class="field"><label for="rTime">Time</label><input id="rTime" type="time" value="19:00"></div>
+        </div>
+        <div class="field"><label for="rOccasion">Occasion</label>
+          <select id="rOccasion"><option>Just coffee &amp; cake</option><option>Family dinner</option><option>Birthday</option><option>Bride-to-be party</option><option>Couple pack for two</option><option>Seafood bucket night</option><option>Other celebration</option></select></div>
+        <div class="field"><label for="rNote">Anything we should know?</label><textarea id="rNote" placeholder="Window seat, cake with a name on it, less spicy…"></textarea></div>
+        <div class="field"><label for="reserveText">Your message</label><textarea id="reserveText" readonly></textarea></div>
+        <div class="cta-row" style="margin-top:6px">
+          <button class="btn solid" type="button" id="copyReserve">Copy message</button>
+          <a class="btn ghostb" href="tel:+94342040493">Call to confirm</a>
+        </div>
+        <div class="toast" id="reserveToast" role="status"></div>
+      </form>
+    </div>
+
+    <div class="reveal" id="visit">
+      <div class="sec-head" style="margin-bottom:28px">
+        <div class="label gold">Nous trouver · Visit</div>
+        <h2>On the Kalutara<br><em>road, Matugama.</em></h2>
+      </div>
+      <div class="visit-line"><b>Address</b><span>No. 129, Kalutara–Matugama Road,<br>Matugama 12100, Sri Lanka</span></div>
+      <div class="visit-line"><b>Phone</b><span><a href="tel:+94342040493">034 20 40 493</a> — orders, parties &amp; reservations</span></div>
+      <div class="visit-line"><b>Status</b><span id="visitStatus">Checking hours…</span></div>
+      <div class="visit-line"><b>Rating</b><span>★ 4.8 from guest reviews</span></div>
+      <table class="hours" id="hoursTable" aria-label="Opening hours"></table>
+      <p style="font-size:13px;color:var(--linen);opacity:.75;margin-top:12px;line-height:1.7">Hours can change on public holidays — please call ahead to confirm.</p>
+      <div class="cta-row">
+        <a class="btn solid" href="https://www.google.com/maps/dir/?api=1&amp;destination=6.522385,80.110317" target="_blank" rel="noopener">Directions</a>
+        <button class="btn ghostb" type="button" id="copyAddress">Copy address</button>
+      </div>
+      <div class="toast" id="addrToast" role="status"></div>
+      <div class="mapwrap">
+        <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=6.522385,80.110317"
+           target="_blank" rel="noopener" aria-label="Get directions to The Cafe by Tilma, No. 129, Kalutara–Matugama Road, Matugama">
+          <img src="__IMG14__" width="1200" height="693" decoding="async"
+               alt="Map of Matugama showing The Cafe by Tilma on the Kalutara–Matugama Road">
+          <span class="map-shade" aria-hidden="true"></span>
+          <span class="map-chip"><b>The Cafe <em>by Tilma</em></b>
+            <span>No. 129, Kalutara–Matugama Road, Matugama 12100</span></span>
+          <span class="map-pin" aria-hidden="true"></span>
+        </a>
+        <div class="map-bar">
+          <p><b>Find us on the Kalutara road</b> — tap the map or the button and your maps app brings you to the door.</p>
+          <a class="btn solid" href="https://www.google.com/maps/dir/?api=1&amp;destination=6.522385,80.110317" target="_blank" rel="noopener">Get Directions</a>
+        </div>
+      </div>
+      <p class="map-credit"><a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="block light faq" id="faq">
+  <div class="sec-head reveal">
+    <div class="label">Questions fréquentes</div>
+    <h2>Before you<br><em>arrive.</em></h2>
+  </div>
+  <div class="reveal">
+    <details><summary>Do you host birthdays and bride-to-be parties?</summary><p>Yes — celebrations are a Tilma specialty, from bride-to-be gatherings to seasonal Halloween and Christmas packs. Compose a message above or call 034 20 40 493 and tell us the date, guests and cake dreams.</p></details>
+    <details><summary>Is there really a pool table and mocktail bar?</summary><p>Really. Alongside the family restaurant and bakery counter you'll find a mocktail bar (strawberry mojitos, bubble tea, coolers), lounge sofas, an upper dining room and a pool table for the evening crowd.</p></details>
+    <details><summary>What should we order first?</summary><p>The seafood bucket for the table (Rs. 4,490 for two, Rs. 8,890 for four), kili parotta or shore crab curry with roast paan — and finish with the Coffee Time Combo: cappuccino or hot chocolate, gateau and two cookies for Rs. 750.</p></details>
+    <details><summary>When are you open?</summary><p>Every day, 7:00 AM to 10:00 PM. Hours can change on public holidays, so a quick call to 034 20 40 493 before a special trip is always wise.</p></details>
+    <details><summary>Where exactly are you?</summary><p>No. 129, Kalutara–Matugama Road, Matugama 12100 — tap “Directions” above and your maps app will bring you to the door.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="label gold">The Cafe by Tilma · Matugama</div>
+  <div class="big">Bon appétit,<br><em>à bientôt.</em></div>
+  <p>No. 129, Kalutara–Matugama Road, Matugama 12100 · <a href="tel:+94342040493">034 20 40 493</a><br>
+  Open daily 7:00 AM – 10:00 PM · Good Food • Good Vibes • Great Memories</p>
+  <p style="font-size:12px;opacity:.55">Menu specials and prices from the café's published posts — please confirm the latest by phone. Photography is illustrative of the dishes and mood.</p>
+</footer>
+
+<div class="mobile-bar" aria-label="Quick actions">
+  <a href="tel:+94342040493">Call</a>
+  <a href="https://www.google.com/maps/dir/?api=1&amp;destination=6.522385,80.110317" target="_blank" rel="noopener">Directions</a>
+  <a href="#reserve">Reserve</a>
+</div>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button id="lbClose" aria-label="Close photo viewer">✕</button>
+  <button class="lb-btn" id="lbPrev" aria-label="Previous photo">←</button>
+  <figure><img id="lbImg" src="__IMG0__" alt="Cappuccino latte art being poured"><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-btn" id="lbNext" aria-label="Next photo">→</button>
+</div>
+
+<script src="assets/imgdata-1.js"></script>
+<script src="assets/imgdata-2.js"></script>
+<script src="assets/imgdata-3.js"></script>
+<script>
+(function(){
+ var map=window.__IMG||{};
+ function tr(v){if(typeof v!=="string")return v;return v.replace(/__IMG(\d+)__/g,function(m,k){return map[k]||m;});}
+ ["src","srcset"].forEach(function(prop){
+  var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,prop);
+  if(!d||!d.set)return;
+  Object.defineProperty(HTMLImageElement.prototype,prop,{configurable:true,enumerable:d.enumerable,get:d.get,set:function(v){d.set.call(this,tr(v));}});
+ });
+ function fixEl(el,attrs){attrs.forEach(function(p){var v=el.getAttribute&&el.getAttribute(p);if(v&&v.indexOf("__IMG")>-1)el.setAttribute(p,tr(v));});}
+ function fixAll(){
+  document.querySelectorAll("img").forEach(function(im){fixEl(im,["src","srcset"]);});
+  document.querySelectorAll("link[href]").forEach(function(l){fixEl(l,["href","imagesrcset"]);});
+  document.querySelectorAll("[style]").forEach(function(el){fixEl(el,["style"]);});
+  document.querySelectorAll("style").forEach(function(st){if(st.textContent.indexOf("__IMG")>-1)st.textContent=tr(st.textContent);});
+ }
+ fixAll();
+ new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes&&m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==="IMG")fixEl(n,["src","srcset"]);n.querySelectorAll&&n.querySelectorAll("img").forEach(function(im){fixEl(im,["src","srcset"]);});}});});}).observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var finePointer=window.matchMedia("(pointer: fine)").matches;
+var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))};
+var lerp=function(a,b,t){return a+(b-a)*t};
+var smooth=function(t){t=clamp(t,0,1);return t*t*(3-2*t)};
+var seg=function(t,a,b){return clamp((t-a)/(b-a),0,1)};
+
+/* ---------- splash : plays on EVERY fresh load, clock starts
+   only once the photo + first paint are ready, so it can never
+   finish before it is seen. Tap/scroll skips after the hold. --- */
+(function(){
+  var splash=document.getElementById("splash");
+  if(!splash)return;
+  if(reduced){splash.remove();return;}
+  if(!window.location.hash){
+    try{history.scrollRestoration="manual";}catch(e){}
+    window.scrollTo(0,0);
+  }
+  document.documentElement.classList.add("splashing");
+  var done=false,playT=0,timers=[];
+  function blockTouch(e){e.preventDefault();}
+  function cleanup(){
+    document.documentElement.classList.remove("splashing");
+    window.removeEventListener("wheel",skip);
+    window.removeEventListener("touchstart",skip);
+    window.removeEventListener("touchmove",blockTouch);
+    window.removeEventListener("keydown",skip);
+    timers.forEach(clearTimeout);
+  }
+  function finish(skipped){
+    if(done)return;done=true;cleanup();
+    if(skipped&&splash.parentNode){
+      splash.classList.add("gone");
+      setTimeout(function(){if(splash.parentNode)splash.remove();},360);
+    }else if(splash.parentNode)splash.remove();
+  }
+  function skip(){
+    if(playT&&performance.now()-playT>1750)finish(true);
+  }
+  splash.addEventListener("pointerdown",skip);
+  window.addEventListener("wheel",skip,{passive:true});
+  window.addEventListener("touchstart",skip,{passive:true});
+  window.addEventListener("touchmove",blockTouch,{passive:false});
+  window.addEventListener("keydown",skip);
+  function play(){
+    if(done||playT)return;
+    if(document.hidden){
+      document.addEventListener("visibilitychange",function onVis(){
+        if(!document.hidden){
+          document.removeEventListener("visibilitychange",onVis);play();
+        }
+      });
+      return;
+    }
+    playT=performance.now();
+    splash.classList.add("play");
+    timers.push(setTimeout(function(){
+      document.documentElement.classList.remove("splashing");
+    },3050));
+    timers.push(setTimeout(function(){finish(false);},3650));
+  }
+  var img=splash.querySelector("img");
+  var imgReady=(img&&img.decode)?img.decode().catch(function(){}):Promise.resolve();
+  var fontReady=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
+  var gate=Promise.race([
+    Promise.all([imgReady,fontReady]),
+    new Promise(function(r){setTimeout(r,900);})
+  ]);
+  gate.then(function(){
+    requestAnimationFrame(function(){requestAnimationFrame(play);});
+  });
+  timers.push(setTimeout(play,1400));           /* never wait forever to start */
+  timers.push(setTimeout(function(){if(!document.hidden)finish(false);},6500)); /* absolute safety net */
+})();
+
+/* ---------- nav ---------- */
+var nav=document.getElementById("nav"),burger=document.getElementById("burger"),
+    mobileMenu=document.getElementById("mobileMenu");
+burger.addEventListener("click",function(){
+  var open=mobileMenu.classList.toggle("open");
+  burger.textContent=open?"✕":"☰";
+  burger.setAttribute("aria-expanded",open);
+  burger.setAttribute("aria-label",open?"Close menu":"Open menu");
+});
+mobileMenu.querySelectorAll("a").forEach(function(a){
+  a.addEventListener("click",function(){
+    mobileMenu.classList.remove("open");burger.textContent="☰";
+    burger.setAttribute("aria-expanded","false");
+  });
+});
+/* long jumps land instantly (no seconds-long glide through the film);
+   short hops keep the smooth scroll */
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener("click",function(e){
+    var id=a.getAttribute("href").slice(1);
+    var target=id&&document.getElementById(id);
+    if(!target)return;
+    e.preventDefault();
+    var top=target.getBoundingClientRect().top+window.scrollY-(id==="top"?0:70);
+    var far=Math.abs(top-window.scrollY)>window.innerHeight*2.5;
+    window.scrollTo({top:Math.max(top,0),behavior:(far||reduced)?"instant":"smooth"});
+    try{history.pushState(null,"","#"+id);}catch(err){}
+  });
+});
+
+/* ---------- open now (Asia/Colombo, 7:00–22:00) ---------- */
+function colomboNow(){
+  try{return new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Colombo"}));}
+  catch(e){return new Date();}
+}
+function refreshOpen(){
+  var n=colomboNow(),mins=n.getHours()*60+n.getMinutes(),open=mins>=420&&mins<1320;
+  var txt=open?"Open now · until 10:00 PM":"Closed · opens 7:00 AM";
+  document.getElementById("liveText").textContent=txt;
+  document.getElementById("liveDot").classList.toggle("closed",!open);
+  document.getElementById("visitStatus").textContent=txt+" (Sri Lanka time)";
+  var rows=document.querySelectorAll("#hoursTable tr");
+  rows.forEach(function(r,i){r.classList.toggle("today",i===((n.getDay()+6)%7));});
+}
+document.getElementById("hoursTable").innerHTML=
+  ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"]
+  .map(function(d){return "<tr><td>"+d+"</td><td>7:00 AM – 10:00 PM</td></tr>";}).join("");
+refreshOpen();setInterval(refreshOpen,60000);
+
+/* ================================================================
+   Orbit engine — ONE rAF loop, transform/opacity only,
+   measurements cached on resize, work pauses off-screen.
+   ================================================================ */
+var film=document.getElementById("top"),stage=document.getElementById("stage");
+film.classList.add("pin-active"); /* tall scroll travel exists only with JS pinning */
+var rays=document.getElementById("rays");
+var ghost=document.getElementById("ghost"),hint=document.getElementById("scrollHint");
+var progressEl=document.getElementById("scrollProgress");
+var orbitBg=document.getElementById("orbitBg");
+var names=["Le Café","La Pâtisserie","La Signature","Le Bar","Le Dessert","Bienvenue"];
+var ghostWords=["TILMA","CRÈME","MER","FRAISE","GATEAU","TILMA"];
+/* Every orbit photo is preloaded in <head>, eager-loaded and decoded
+   up front behind the splash. Cards are never back-facing, so the
+   browser never deprioritises painting them mid-turn. */
+var cardEls=[].slice.call(document.querySelectorAll("[data-card]")).map(function(el){
+  var img=el.querySelector("img");
+  function mark(){img.classList.add("loaded");}
+  if(img.complete&&img.naturalWidth)mark();
+  else{img.addEventListener("load",mark);if(img.decode)img.decode().then(mark).catch(function(){});}
+  return {el:el,img:img,shade:el.querySelector(".card-shade"),
+    txt:el.querySelector(".card-txt"),z:-1,sh:-1,tx:-1};
+});
+if(orbitBg&&orbitBg.decode)orbitBg.decode().catch(function(){});
+
+var caps=[].slice.call(document.querySelectorAll("[data-cap]")).map(function(el){
+  return {el:el,op:-1,
+    lines:[].slice.call(el.querySelectorAll(".line>span")),
+    els:[].slice.call(el.querySelectorAll(".label,p,.hero-meta,.cta-row"))};
+});
+var rail=document.getElementById("rail"),railBtns=[];
+names.forEach(function(n,i){
+  var b=document.createElement("button");
+  b.setAttribute("aria-label","Show: "+n);
+  b.innerHTML="<span></span>";
+  b.addEventListener("click",function(){
+    swipeAnim=null;swipeP=null; /* a dot jump owns the ring now */
+    recache();
+    window.scrollTo({top:filmTop+filmTotal*(i/5),behavior:reduced?"instant":"smooth"});
+  });
+  rail.appendChild(b);railBtns.push(b);
+});
+
+/* gold dust / steam : pre-rendered sprites, small counts, no gradients per frame */
+var dust=document.getElementById("dust"),dctx=dust.getContext("2d");
+function makeSprite(inner,outer){
+  var c=document.createElement("canvas");c.width=c.height=64;
+  var g=c.getContext("2d");
+  var grad=g.createRadialGradient(32,32,0,32,32,32);
+  grad.addColorStop(0,inner);grad.addColorStop(1,outer);
+  g.fillStyle=grad;g.fillRect(0,0,64,64);
+  return c;
+}
+var goldSprite=makeSprite("rgba(255,232,190,1)","rgba(231,201,138,0)");
+var steamSprite=makeSprite("rgba(245,236,219,.85)","rgba(245,236,219,0)");
+var isMobileInit=window.innerWidth<=900;
+var parts=[];
+(function(){
+  var nDust=isMobileInit?8:20,nBokeh=isMobileInit?0:6,nSteam=isMobileInit?0:6,i;
+  for(i=0;i<nDust;i++)parts.push({kind:0,x:Math.random(),y:Math.random(),
+    s:3+Math.random()*5,v:.5+Math.random(),ph:Math.random()*6.28});
+  for(i=0;i<nBokeh;i++)parts.push({kind:1,x:Math.random(),y:Math.random(),
+    s:56+Math.random()*70,v:.25+Math.random()*.4,ph:Math.random()*6.28});
+  for(i=0;i<nSteam;i++)parts.push({kind:2,x:Math.random(),y:Math.random(),
+    s:64+Math.random()*56,v:.7+Math.random()*.7,ph:Math.random()*6.28});
+})();
+
+/* cached measurements — the only place layout is read */
+var vw=0,vh=0,mobile=false,stageW=0,stageH=0;
+var filmTop=0,filmTotal=1,docMax=1;
+function sizeDust(){
+  var dpr=mobile?1:Math.min(window.devicePixelRatio||1,1.5);
+  dust.width=Math.round(stageW*dpr);dust.height=Math.round(stageH*dpr);
+  dctx.setTransform(dpr,0,0,dpr,0,0);
+}
+function recache(){
+  vw=window.innerWidth;vh=window.innerHeight;mobile=vw<=900;
+  stageW=stage.clientWidth||vw;stageH=stage.clientHeight||vh;
+  var rect=film.getBoundingClientRect();
+  filmTop=rect.top+window.scrollY;
+  filmTotal=Math.max(film.offsetHeight-(stageH||vh),1);
+  docMax=Math.max(document.documentElement.scrollHeight-vh,1);
+  sizeDust();
+  forceRender=true;
+}
+
+var pinState="";
+function updatePin(){
+  /* progress + pinning from cached section measurements and scrollY
+     only — no layout reads in the scroll/frame path, so it stays
+     1:1 with real page scroll even where position:sticky fails */
+  var y=window.scrollY;
+  var state=y<filmTop?"before":(y<filmTop+filmTotal?"pinned":"after");
+  if(state!==pinState){
+    pinState=state;
+    stage.classList.toggle("pinned",state==="pinned");
+    stage.classList.toggle("after",state==="after");
+  }
+  return clamp((y-filmTop)/filmTotal,0,1);
+}
+var cur=0,goal=0,filmVisible=true,running=false,forceRender=true;
+/* swipe/drag state: swipeP (0..1) overrides the scroll goal while a
+   finger/mouse drives the ring by transform only; the page scroll is
+   reconciled to it once at settle, so swipe and scroll always
+   continue from the same scene */
+var swipeP=null,swipeAnim=null,swipeScrollY0=0,reconciling=false;
+var lastScene=-1,ghostIdx=0,hintOff=false,navSolid=false,lastProgress=-1;
+var lastRenderedP=-1,lastDust=0;
+window.__tilmaPerf={fps:0,frames:0};
+var fpsCount=0,fpsT=performance.now();
+
+function drawDust(now,dtMs,frontX){
+  var W=stageW,H=stageH,i,pt,x,y,s,a;
+  dctx.clearRect(0,0,W,H);
+  for(i=0;i<parts.length;i++){
+    pt=parts[i];
+    pt.y-=dtMs*0.000014*pt.v*(pt.kind===2?2.6:1);
+    if(pt.y<0)pt.y+=1;
+    if(pt.kind===0){
+      x=(pt.x+Math.sin(now*0.0005+pt.ph)*0.012)*W;
+      y=pt.y*H;s=pt.s;
+      a=.22+.5*Math.abs(Math.sin(now*0.0011+pt.ph));
+      dctx.globalAlpha=a;
+      dctx.drawImage(goldSprite,x-s/2,y-s/2,s,s);
+    }else if(pt.kind===1){
+      x=pt.x*W;y=pt.y*H;s=pt.s;
+      a=.045+.035*Math.sin(now*0.0009+pt.ph);
+      dctx.globalAlpha=Math.max(a,0.01);
+      dctx.drawImage(goldSprite,x-s/2,y-s/2,s,s);
+    }else{
+      x=frontX+(pt.x-.5)*W*.24+Math.sin(now*0.001+pt.ph+pt.y*8)*22;
+      y=H*.8-pt.y*H*.5;s=pt.s*(1.25-pt.y*.5);
+      dctx.globalAlpha=.11*pt.y;
+      dctx.drawImage(steamSprite,x-s/2,y-s/2,s,s);
+    }
+  }
+  dctx.globalAlpha=1;
+}
+function render(now){
+  var p=cur,x=p*5; /* five turns of the ring, full circle back to coffee */
+  /* --- the orbit: fixed centre, ring angle 1:1 with scroll --- */
+  var rx=mobile?Math.min(stageW*.32,126):Math.min(stageW*.235,340);
+  var ry=mobile?13:22;
+  for(var i=0;i<cardEls.length;i++){
+    var card=cardEls[i];
+    var a=(i-x)*Math.PI*2/5;          /* this card's place on the ring */
+    var sn=Math.sin(a),cs=Math.cos(a); /* cs=1 front centre, cs=-1 behind */
+    var depth=(cs+1)/2;
+    var scale=.52+.48*Math.pow(depth,1.3);
+    var op=.7+depth*.3;                /* back photos stay clearly painted */
+    card.el.style.transform="translate(-50%,-50%) translate3d("+(sn*rx).toFixed(1)+"px,"
+      +(cs*ry).toFixed(1)+"px,0) rotateY("+(-sn*(mobile?15:26)).toFixed(2)+"deg) scale("+scale.toFixed(4)+")";
+    card.el.style.opacity=op.toFixed(3);
+    var z=Math.round(depth*20);
+    if(z!==card.z){card.z=z;card.el.style.zIndex=z;}
+    var sh=(1-depth)*.3;
+    if(Math.abs(sh-card.sh)>.01||forceRender){
+      card.sh=sh;card.shade.style.opacity=sh.toFixed(3);
+    }
+    var tx=clamp((depth-.48)/.38,0,1); /* labels only near the front */
+    if(Math.abs(tx-card.tx)>.02||forceRender){
+      card.tx=tx;card.txt.style.opacity=tx.toFixed(3);
+    }
+  }
+  var sway=Math.sin(p*Math.PI*2);
+  if(!mobile){
+    if(orbitBg)orbitBg.style.transform="scale(1.08) translateX("+(sway*-stageW*.012).toFixed(1)+"px)";
+    rays.style.transform="translateX("+(sway*stageW*.06).toFixed(1)+"px) rotate("+(sway*1.6).toFixed(2)+"deg)";
+  }
+  ghost.style.transform="translateX(calc(-50% + "+(sway*-stageW*.04).toFixed(1)+"px))";
+  ghost.style.opacity=(0.3+0.28*Math.abs(Math.sin(p*Math.PI))).toFixed(3);
+
+  for(var c=0;c<caps.length;c++){
+    var cap=caps[c],d=Math.abs(x-c);
+    var op2=clamp(1-Math.max(0,d-0.3)/0.38,0,1);
+    op2=smooth(op2);
+    if(Math.abs(op2-cap.op)<.002&&!forceRender)continue;
+    var wasVisible=cap.op>.02;
+    cap.op=op2;
+    cap.el.style.opacity=op2.toFixed(3);
+    cap.el.style.transform="translateY("+((1-op2)*34).toFixed(1)+"px)";
+    var vis2=op2>.02;
+    if(vis2!==wasVisible||forceRender){
+      cap.el.style.visibility=vis2?"visible":"hidden";
+      cap.el.style.pointerEvents=op2>.6?"auto":"none";
+      cap.el.setAttribute("aria-hidden",vis2?"false":"true");
+    }else if(op2>.6!==cap.el._pe){
+      cap.el._pe=op2>.6;
+      cap.el.style.pointerEvents=op2>.6?"auto":"none";
+    }
+    for(var li=0;li<cap.lines.length;li++){
+      var lp=smooth(seg(op2,.25+li*.22,.85+li*.15));
+      cap.lines[li].style.transform="translateY("+((1-lp)*112).toFixed(1)+
+        "%) rotate("+((1-lp)*2.4).toFixed(2)+"deg)";
+    }
+    for(var ei=0;ei<cap.els.length;ei++){
+      var ep=smooth(seg(op2,.3+ei*.13,.95));
+      cap.els[ei].style.opacity=ep.toFixed(3);
+      cap.els[ei].style.transform="translateY("+((1-ep)*20).toFixed(1)+"px)";
+    }
+  }
+  var idx=clamp(Math.round(x),0,5);
+  /* the giant outline word repaints expensively — swap it at rest,
+     never mid-swipe */
+  if(idx!==ghostIdx&&swipeP===null){ghostIdx=idx;ghost.textContent=ghostWords[idx];}
+  if(idx!==lastScene){
+    lastScene=idx;
+    railBtns.forEach(function(b,i){b.classList.toggle("on",i===idx);});
+    var front=idx%5;
+    cardEls.forEach(function(c,i){c.el.classList.toggle("front",i===front);});
+  }
+  var off=p>.02;
+  if(off!==hintOff){hintOff=off;hint.classList.toggle("off",off);}
+  lastRenderedP=p;
+}
+var lastT=0;
+function loop(now){
+  if(!lastT)lastT=now;
+  var dt=Math.min(now-lastT,50);lastT=now;
+  goal=updatePin();
+  if(swipeAnim){
+    var st=clamp((now-swipeAnim.t0)/swipeAnim.dur,0,1);
+    var se=1-Math.pow(1-st,4); /* easeOutQuart — fast start, soft landing */
+    swipeP=swipeAnim.from+(swipeAnim.to-swipeAnim.from)*se;
+    /* NO page-scroll sync during the gesture or the snap: scrollTo
+       every frame fights the compositor and the browser's own
+       scrolling. The ring is transform-only here; the scroll
+       position is reconciled ONCE when the snap settles. */
+    if(st>=1){swipeAnim=null;finishSwipe();}
+  }
+  if(swipeP!==null){goal=swipeP;cur=swipeP; /* finger drives 1:1, no smoothing lag */
+    var sp=clamp((filmTop+filmTotal*swipeP)/docMax,0,1);
+    if(Math.abs(sp-lastProgress)>.001){lastProgress=sp;
+      progressEl.style.transform="scaleX("+sp.toFixed(4)+")";}
+  }
+  else if(reduced)cur=goal;
+  else{
+    cur+=(goal-cur)*(1-Math.exp(-dt/52)); /* tight 1:1 tracking, still buttery */
+    if(Math.abs(goal-cur)<0.0004)cur=goal;
+  }
+  var dustGap=mobile?90:34;
+  /* particles pause while a hand is turning the ring — every
+     frame belongs to the cards */
+  var dustDue=!reduced&&swipeP===null&&now-lastDust>=dustGap;
+  if(filmVisible||pinState==="pinned"){
+    if(forceRender||Math.abs(cur-lastRenderedP)>.00002){
+      render(now);
+      forceRender=false;
+    }
+    if(dustDue){
+      drawDust(now,Math.min(now-lastDust,140),stageW*(mobile?.5:.68));
+      lastDust=now;
+    }
+  }
+  fpsCount++;
+  if(now-fpsT>=500){
+    window.__tilmaPerf.fps=Math.round(fpsCount*1000/(now-fpsT));
+    window.__tilmaPerf.frames+=fpsCount;
+    fpsCount=0;fpsT=now;
+  }
+  var settling=Math.abs(goal-cur)>.0003;
+  if(((filmVisible||pinState==="pinned")&&!reduced)||settling||swipeAnim){
+    requestAnimationFrame(loop);
+  }else{
+    running=false;lastT=0;
+  }
+}
+function startLoop(){
+  if(!running){running=true;lastT=0;requestAnimationFrame(loop);}
+}
+function onScroll(){
+  /* genuine page scrolling during a snap (vertical touch takeover,
+     scrollbar, momentum) cancels the snap and hands the ring to
+     the scroll — never force-scroll back to the ring afterwards */
+  if(swipeP!==null&&!reconciling&&swPointer===null&&
+     Math.abs(window.scrollY-swipeScrollY0)>4){
+    swipeAnim=null;swipeP=null;forceRender=true;
+  }
+  goal=updatePin(); /* pin synchronously with the scroll, never a frame behind */
+  var y=window.scrollY;
+  var solid=y>vh*.72;
+  if(solid!==navSolid){navSolid=solid;nav.classList.toggle("solid",solid);}
+  var prog=clamp(y/docMax,0,1);
+  if(Math.abs(prog-lastProgress)>.001){
+    lastProgress=prog;
+    progressEl.style.transform="scaleX("+prog.toFixed(4)+")";
+  }
+  startLoop();
+}
+window.addEventListener("scroll",onScroll,{passive:true});
+new IntersectionObserver(function(e){
+  filmVisible=e[0].isIntersecting;
+  if(filmVisible){forceRender=true;startLoop();}
+},{threshold:0}).observe(film);
+document.addEventListener("visibilitychange",function(){
+  if(!document.hidden){forceRender=true;startLoop();}
+});
+var resizeTimer=null;
+window.addEventListener("resize",function(){
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(function(){recache();onScroll();startLoop();},120);
+});
+window.addEventListener("load",function(){recache();onScroll();startLoop();});
+if(document.fonts&&document.fonts.ready){
+  document.fonts.ready.then(function(){recache();startLoop();});
+}
+recache();
+cur=goal=updatePin();
+onScroll();startLoop();
+
+/* ================================================================
+   Swipe / drag to turn — horizontal finger (mobile) or mouse drag
+   (desktop) rotates the ring one scene per swipe, on top of scroll.
+   touch-action:pan-y means vertical gestures scroll natively and
+   only horizontal ones reach this code; we never preventDefault a
+   vertical move.
+
+   Smoothness rules (this is the fix for the janky swipe):
+   1. The page scroll position is NEVER touched during the gesture
+      or the snap animation. The old code called scrollTo on every
+      pointermove and every animation frame, which fought the
+      compositor, fired scroll handlers constantly and — with
+      scroll-behavior:smooth in the CSS — could start a competing
+      smooth-scroll each frame. Now the ring is driven purely by
+      transform while the hand is on it, and the scroll position is
+      reconciled exactly ONCE when the snap settles, so scrolling
+      afterwards continues from the swiped scene with no jump.
+   2. The ring tracks the finger 1:1 — px-per-scene is derived from
+      the orbit radius, so the front card moves at finger speed,
+      with no smoothing lag and no dead zone after lock-on.
+   3. No layout reads, no scroll sync, no particle canvas and no
+      ghost-word repaint while swiping; moves only update a number
+      and the single rAF loop renders transform/opacity.
+   ================================================================ */
+var swipeHint=document.getElementById("swipeHint");
+function syncSwipeScroll(){
+  if(swipeP===null)return;
+  /* one instant jump at rest. scrollBehavior is forced to auto for
+     the jump because some browsers ignore behavior:"instant" and
+     would otherwise smooth-scroll against the ring. */
+  var de=document.documentElement,prev=de.style.scrollBehavior;
+  de.style.scrollBehavior="auto";reconciling=true;
+  window.scrollTo(0,filmTop+filmTotal*clamp(swipeP,0,1));
+  de.style.scrollBehavior=prev;reconciling=false;
+}
+function finishSwipe(){
+  syncSwipeScroll();               /* the single reconciliation */
+  swipeP=null;swipeAnim=null;
+  cur=goal=updatePin();
+  forceRender=true;startLoop();
+}
+function abandonSwipe(){
+  /* the page scroll took over (vertical gesture / pointercancel):
+     drop the ring override and follow the real scroll position.
+     No snap, no scrollTo — the user is never jumped back. */
+  swipeP=null;swipeAnim=null;
+  cur=goal=updatePin();
+  forceRender=true;startLoop();
+}
+var swPointer=null,swStartX=0,swStartY=0,swLockX=0,swStartScene=0,swDx=0,
+    swiping=false,swDead=false,swSamples=[],justSwipedAt=0;
+function pxPerScene(){
+  var rx=mobile?Math.min(stageW*.32,126):Math.min(stageW*.235,340);
+  return clamp(rx*1.15,150,400); /* front card ≈ finger speed */
+}
+function swipeToScene(targetScene,successful,velPx){
+  var to=clamp(targetScene,0,5)/5;
+  if(successful&&swipeHint)swipeHint.classList.add("off");
+  if(reduced||swipeP===null||Math.abs(to-swipeP)<0.0005){
+    if(swipeP!==null)swipeP=to;
+    finishSwipe();return;
+  }
+  swipeScrollY0=window.scrollY;
+  var dist=Math.abs(to-swipeP)*5; /* in scenes */
+  /* velocity-aware: a fast flick lands quicker, a slow drag glides */
+  var dur=clamp(320+dist*170-Math.abs(velPx||0)*55,260,470);
+  swipeAnim={from:swipeP,to:to,t0:performance.now(),dur:dur};
+  startLoop();
+}
+stage.addEventListener("pointerdown",function(e){
+  if(swPointer!==null||(e.button!==undefined&&e.button>0))return;
+  /* taps on dots/buttons/links are taps, never the start of a turn */
+  if(e.target.closest&&e.target.closest("a,button"))return;
+  if(swipeAnim){swipeAnim=null;} /* grab the ring mid-animation, keep its place */
+  swPointer=e.pointerId;swStartX=e.clientX;swStartY=e.clientY;swDx=0;
+  swipeScrollY0=window.scrollY;
+  swStartScene=(swipeP!==null?swipeP:cur)*5;
+  swiping=false;swDead=false;
+  swSamples=[{t:performance.now(),x:e.clientX}];
+});
+stage.addEventListener("pointermove",function(e){
+  if(e.pointerId!==swPointer||swDead)return;
+  var dx=e.clientX-swStartX,dy=e.clientY-swStartY;
+  if(!swiping){
+    if(Math.abs(dy)>14&&Math.abs(dy)>=Math.abs(dx)*1.15){
+      swDead=true;
+      if(swipeP!==null)abandonSwipe(); /* vertical scroll owns it now */
+      return;
+    }
+    if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.15){
+      swiping=true;swLockX=e.clientX; /* follow from here: zero jump, zero dead zone */
+      stage.classList.add("swiping");
+      try{stage.setPointerCapture(e.pointerId);}catch(err){}
+      swSamples=[{t:performance.now(),x:e.clientX}];
+    }else return;
+  }
+  swDx=dx;
+  var now=performance.now();
+  /* coalesced points give a true release velocity on fast flicks */
+  var pts=(e.getCoalescedEvents&&e.getCoalescedEvents())||[];
+  if(pts.length){for(var i=0;i<pts.length;i++)swSamples.push({t:now,x:pts[i].clientX});}
+  else swSamples.push({t:now,x:e.clientX});
+  while(swSamples.length>2&&now-swSamples[0].t>90)swSamples.shift();
+  /* ring follows the finger 1:1, soft resistance past one scene
+     and rubber-band resistance beyond the first/last scene.
+     Transform-only: no scrollTo, no layout read, no forceRender. */
+  var delta=-(e.clientX-swLockX)/pxPerScene();
+  var ad=Math.abs(delta);
+  delta=Math.sign(delta)*(Math.min(ad,1)+Math.min(Math.max(ad-1,0)*.35,.22));
+  var scene=swStartScene+delta;
+  if(scene<0)scene*=.32;
+  else if(scene>5)scene=5+(scene-5)*.32;
+  swipeP=clamp(scene,-0.16,5.16)/5;
+  cur=swipeP;startLoop();
+},{passive:true});
+function releaseVelocity(e){
+  var now=performance.now(),s0=swSamples[0],sN=swSamples[swSamples.length-1];
+  if(!s0||!sN||now-sN.t>70)return 0; /* finger paused before lifting */
+  if(now<=s0.t)return 0;
+  return (e.clientX-s0.x)/(now-s0.t); /* px per ms, recent window only */
+}
+function endSwipe(e,cancelled){
+  if(e.pointerId!==swPointer)return;
+  swPointer=null;stage.classList.remove("swiping");
+  if(!swiping){
+    if(cancelled||swDead){
+      /* browser took the gesture over for vertical scrolling */
+      if(swipeP!==null)abandonSwipe();
+      return;
+    }
+    /* grabbed the ring mid-snap and let go without turning:
+       settle to the nearest scene instead of freezing mid-turn */
+    if(swipeP!==null)swipeToScene(clamp(Math.round(swipeP*5),0,5),false,0);
+    return;
+  }
+  swiping=false;
+  /* only a real turn eats the click — a tap with a few px of
+     finger drift must still press the dot/button it landed on */
+  if(Math.abs(swDx)>=24)justSwipedAt=performance.now();
+  if(cancelled){swipeToScene(clamp(Math.round((swipeP||0)*5),0,5),false,0);return;}
+  var vel=releaseVelocity(e);
+  var startIdx=clamp(Math.round(swStartScene),0,5);
+  var curScene=(swipeP||0)*5;
+  /* momentum projection: where the ring would coast to */
+  var projected=curScene+(-vel/pxPerScene())*170;
+  var target=clamp(Math.round(projected),Math.max(0,startIdx-1),Math.min(5,startIdx+1));
+  /* a deliberate drag past ~60px also turns, even released slowly */
+  if(target===startIdx&&Math.abs(swDx)>=60&&Math.abs(curScene-startIdx)>.3)
+    target=clamp(startIdx+(swDx<0?1:-1),0,5);
+  swipeToScene(target,target!==startIdx,vel);
+}
+stage.addEventListener("pointerup",function(e){endSwipe(e,false);});
+stage.addEventListener("pointercancel",function(e){endSwipe(e,true);});
+/* a swipe must not also tap the button/link/dot it started on */
+stage.addEventListener("click",function(e){
+  if(performance.now()-justSwipedAt<350){e.preventDefault();e.stopPropagation();}
+},true);
+stage.addEventListener("dragstart",function(e){e.preventDefault();});
+/* scrolling interrupts a swipe cleanly: reconcile the scroll
+   position to the ring once, then hand control to the scroll —
+   the scene never jumps back */
+function cancelSwipeAnim(){
+  if(swipeP!==null)finishSwipe();
+}
+window.addEventListener("wheel",cancelSwipeAnim,{passive:true});
+window.addEventListener("keydown",function(e){
+  if(["ArrowDown","ArrowUp","PageDown","PageUp"," ","Home","End"].indexOf(e.key)>-1)
+    cancelSwipeAnim();
+});
+
+/* ---------- marquee (pauses off-screen) ---------- */
+var marquee=document.getElementById("marquee"),mq=document.getElementById("marqueeTrack");
+if(mq){
+  var words=["Bonjour, Matugama","La Pâtisserie","Seafood Bucket","Strawberry Mojito",
+             "Gateau & Cloud Cake","Pool & Mocktail Bar","Good Food · Good Vibes"];
+  var half=words.map(function(w){return "<span>"+w+"</span>";}).join("");
+  mq.innerHTML=half+half;
+  new IntersectionObserver(function(e){
+    marquee.classList.toggle("paused",!e[0].isIntersecting);
+  }).observe(marquee);
+}
+
+/* ---------- reveal on scroll ---------- */
+var io=new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}
+  });
+},{threshold:.04,rootMargin:'0px 0px 12% 0px'});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+
+/* ---------- menu ---------- */
+var MENU=[
+ {c:"Signatures",n:"Seafood Bucket — for Two",d:"Prawns, crab, mussels & corn in spiced sauce, with rice and roast paan.",p:"Rs. 4,490"},
+ {c:"Signatures",n:"Seafood Bucket — for Four",d:"The full spectacle for the table, made just as you ask.",p:"Rs. 8,890"},
+ {c:"Signatures",n:"Kili Parotta",d:"Flaky layered parotta on banana leaf with rich curry and sauces.",p:"Rs. 2,380",tag:"spicy"},
+ {c:"Signatures",n:"Shore Crab Curry with Roast Paan",d:"Whole crab in a clay-pot curry, roast paan for dipping.",p:"Rs. 2,750",tag:"spicy"},
+ {c:"Signatures",n:"Coffee Time Combo",d:"Cappuccino or hot chocolate + gateau slice + 2 cookies.",p:"Rs. 750"},
+ {c:"Rice & Mains",n:"Nasi Goreng",d:"Smoky wok rice, fried egg and chicken skewer.",p:"",tag:"spicy"},
+ {c:"Rice & Mains",n:"Mix Fried Rice",d:"Wok-tossed rice with chicken, seafood and vegetables.",p:""},
+ {c:"Rice & Mains",n:"Chicken Fried Rice",d:"A Tilma lunch classic, generous and golden.",p:""},
+ {c:"Rice & Mains",n:"Grilled Chicken Rice Meal",d:"Char-grilled chicken over seasoned rice.",p:""},
+ {c:"Rice & Mains",n:"Seafood Basket with Pol Sambol",d:"White rice, pol sambol, roast paan and a mojito on the side.",p:"",tag:"spicy"},
+ {c:"Rice & Mains",n:"Burgers",d:"Including our beloved seasonal specials — ask what's grilling.",p:""},
+ {c:"Rice & Mains",n:"Sweet Corn Chicken Soup",d:"Silky, warm and gentle — a favourite starter.",p:""},
+ {c:"Bakery & Cakes",n:"Lemon Gateau",d:"Bright citrus layers from the pastry counter.",p:""},
+ {c:"Bakery & Cakes",n:"White Forest Gateau",d:"Soft sponge, cream and white chocolate shavings.",p:""},
+ {c:"Bakery & Cakes",n:"Chocolate Gateau",d:"Deep chocolate layers, sliced to order.",p:""},
+ {c:"Bakery & Cakes",n:"Cloud Cake",d:"Feather-light and cloud-soft — a couple-pack favourite.",p:""},
+ {c:"Bakery & Cakes",n:"Chocolate Brownies",d:"Dense, dark and warm-hearted.",p:""},
+ {c:"Bakery & Cakes",n:"Watalappan",d:"Sri Lanka's coconut-jaggery custard, gently spiced.",p:""},
+ {c:"Bakery & Cakes",n:"Cookies — Chocolate Chip or Butter",d:"Baked for the combo, loved on their own.",p:""},
+ {c:"Coffee",n:"Cappuccino",d:"Rosetta latte art, poured in spirals.",p:""},
+ {c:"Coffee",n:"Hot Chocolate",d:"Rich and velvet-smooth, a combo alternative.",p:""},
+ {c:"Mocktails & Coolers",n:"Strawberry Mojito",d:"Fresh berries, mint and lime over crushed ice.",p:""},
+ {c:"Mocktails & Coolers",n:"Strawberry Snow",d:"A frosty strawberry cooler from the mocktail bar.",p:""},
+ {c:"Mocktails & Coolers",n:"Bubble Tea & Iced Drinks",d:"Pearls, ice and colour — ask for today's flavours.",p:""}
+];
+var cats=["All","Signatures","Rice & Mains","Bakery & Cakes","Coffee","Mocktails & Coolers"];
+var activeCat="All",query="";
+var tabsEl=document.getElementById("tabs"),grid=document.getElementById("menuGrid");
+cats.forEach(function(c){
+  var b=document.createElement("button");b.textContent=c;b.setAttribute("role","tab");
+  if(c==="All")b.classList.add("on");
+  b.addEventListener("click",function(){
+    activeCat=c;
+    tabsEl.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b);});
+    renderMenu();
+  });
+  tabsEl.appendChild(b);
+});
+document.getElementById("menuSearch").addEventListener("input",function(e){
+  query=e.target.value.trim().toLowerCase();renderMenu();
+});
+function renderMenu(){
+  var items=MENU.filter(function(m){
+    return (activeCat==="All"||m.c===activeCat)&&
+      (!query||(m.n+" "+m.d+" "+m.c).toLowerCase().indexOf(query)>-1);
+  });
+  grid.innerHTML=items.length?items.map(function(m){
+    return '<article class="dish"><div><h4>'+m.n+
+      (m.tag?'<span class="tag">Spicy</span>':"")+'</h4><p>'+m.d+'</p></div>'+
+      '<span class="leader"></span>'+
+      (m.p?'<span class="pr">'+m.p+'</span>':'<span class="pr ask">Ask in café</span>')+
+      '</article>';
+  }).join(""):'<div class="empty">Rien trouvé — try “seafood”, “gateau” or “mojito”.</div>';
+}
+renderMenu();
+
+/* ---------- gallery + lightbox ---------- */
+var GALLERY=[
+ {src:"__IMG11__",thumb:"__IMG10__",w:1200,h:1200,cap:"The dining room at dusk",alt:"Elegant café interior with arched windows"},
+ {src:"__IMG0__",thumb:"__IMG1__",w:900,h:1233,cap:"Poured in spirals",alt:"Cappuccino latte art being poured"},
+ {src:"__IMG3__",thumb:"__IMG2__",w:900,h:1350,cap:"La pâtisserie",alt:"Croissants and pastries in a display"},
+ {src:"__IMG5__",thumb:"__IMG4__",w:1000,h:1000,cap:"The seafood bucket",alt:"Seafood bucket with prawns and crab"},
+ {src:"__IMG7__",thumb:"__IMG6__",w:900,h:900,cap:"Strawberry mojito",alt:"Strawberry mojito mocktail with mint"},
+ {src:"__IMG9__",thumb:"__IMG8__",w:800,h:1200,cap:"Chocolate gateau",alt:"Slice of layered chocolate gateau"},
+ {src:"__IMG12__",thumb:"__IMG13__",w:1200,h:675,cap:"Nasi goreng",alt:"Nasi goreng with fried egg"},
+ {src:"__IMG15__",w:640,h:909,cap:"From the grill",alt:"Gourmet burger with fries"}
+];
+var gGrid=document.getElementById("galleryGrid");
+GALLERY.forEach(function(g,i){
+  var b=document.createElement("button");
+  b.setAttribute("aria-label","View photo: "+g.cap);
+  b.innerHTML='<img src="'+(g.thumb||g.src)+'" width="'+g.w+'" height="'+g.h+'" alt="'+g.alt+
+    '" loading="lazy" decoding="async"><span>'+g.cap+'</span>';
+  b.addEventListener("click",function(){openLb(i);});
+  gGrid.appendChild(b);
+});
+var lb=document.getElementById("lightbox"),lbImg=document.getElementById("lbImg"),
+    lbCap=document.getElementById("lbCap"),lbIdx=0,lbReturn=null;
+function showLb(){
+  lbImg.src=GALLERY[lbIdx].src;lbImg.alt=GALLERY[lbIdx].alt;
+  lbCap.textContent=GALLERY[lbIdx].cap;
+}
+function openLb(i){
+  lbIdx=i;lbReturn=document.activeElement;showLb();
+  lb.classList.add("open");document.getElementById("lbClose").focus();
+}
+function closeLb(){lb.classList.remove("open");if(lbReturn)lbReturn.focus();}
+document.getElementById("lbClose").addEventListener("click",closeLb);
+document.getElementById("lbPrev").addEventListener("click",function(){
+  lbIdx=(lbIdx+GALLERY.length-1)%GALLERY.length;showLb();});
+document.getElementById("lbNext").addEventListener("click",function(){
+  lbIdx=(lbIdx+1)%GALLERY.length;showLb();});
+lb.addEventListener("click",function(e){if(e.target===lb)closeLb();});
+document.addEventListener("keydown",function(e){
+  if(lb.classList.contains("open")){
+    if(e.key==="Escape")closeLb();
+    if(e.key==="ArrowLeft")document.getElementById("lbPrev").click();
+    if(e.key==="ArrowRight")document.getElementById("lbNext").click();
+  }
+});
+
+/* ---------- reserve composer ---------- */
+var rName=document.getElementById("rName"),rGuests=document.getElementById("rGuests"),
+    rDate=document.getElementById("rDate"),rTime=document.getElementById("rTime"),
+    rOcc=document.getElementById("rOccasion"),rNote=document.getElementById("rNote"),
+    rText=document.getElementById("reserveText");
+rDate.min=new Date().toISOString().slice(0,10);
+function compose(){
+  var when=rDate.value?new Date(rDate.value+"T00:00").toLocaleDateString("en-GB",
+    {weekday:"long",day:"numeric",month:"long",year:"numeric"}):"(date to confirm)";
+  var t=rTime.value?new Date("2000-01-01T"+rTime.value).toLocaleTimeString("en-US",
+    {hour:"numeric",minute:"2-digit"}):"(time to confirm)";
+  rText.value="Bonjour, The Cafe by Tilma! I would like to reserve a table.\n"+
+    "Name: "+(rName.value.trim()||"(your name)")+"\n"+
+    "Guests: "+rGuests.value+"\nDate: "+when+"\nTime: "+t+"\n"+
+    "Occasion: "+rOcc.value+
+    (rNote.value.trim()?"\nNote: "+rNote.value.trim():"")+
+    "\nPlease confirm — merci!";
+}
+[rName,rGuests,rDate,rTime,rOcc,rNote].forEach(function(el){
+  el.addEventListener("input",compose);el.addEventListener("change",compose);});
+compose();
+function copyText(text,toastEl,msg){
+  function done(){toastEl.textContent=msg;}
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+    ta.select();
+    try{document.execCommand("copy");done();}
+    catch(e){toastEl.textContent="Select the text and copy it manually.";}
+    ta.remove();
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,fallback);
+  }else fallback();
+}
+document.getElementById("copyReserve").addEventListener("click",function(){
+  copyText(rText.value,document.getElementById("reserveToast"),
+    "Copied — now call 034 20 40 493 and paste or read it to us. Merci!");
+});
+document.getElementById("copyAddress").addEventListener("click",function(){
+  copyText("The Cafe by Tilma, No. 129, Kalutara–Matugama Road, Matugama 12100",
+    document.getElementById("addrToast"),"Address copied — à bientôt!");
+});
+
+/* ---------- signature tilt (desktop pointer only, transform only) ---------- */
+if(!reduced&&finePointer){
+  document.querySelectorAll(".sig").forEach(function(card){
+    card.addEventListener("pointermove",function(e){
+      var r=card.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      card.style.transform="perspective(1100px) rotateY("+(x*4).toFixed(2)+
+        "deg) rotateX("+(-y*4).toFixed(2)+"deg) translateY(-4px)";
+    });
+    card.addEventListener("pointerleave",function(){card.style.transform="";});
+  });
+}
+})();
+</script>
+</body>
+</html>
