@@ -2828,6 +2828,160 @@ header{background:rgba(7,13,31,.97)}
  .nb-sticky{display:none}
 }
 
+/* ================================================================
+ ROUND 18 · MOBILE SUCCESS PHRASE (two readable lines) + DOOR LAG
+ Phrase: one line at phone width forced 10.5-13px type — too small
+ and it read as "not optimized / covering". Now the exact phrase
+ wraps cleanly onto two balanced lines at 15-17.5px on phones
+ (one line again only where it truly fits, ~430px+ in wide cards),
+ heart included, nothing clipped or overlapped. The hero board is
+ re-gridded on phones: name/diploma/phrase full width, photo beside
+ the ticks/buttons instead of stacked under them, so the whole
+ board fits the stage clear of header, bottom nav and WhatsApp.
+ Door lag (desktop too): the leaves were preserve-3d stacks of
+ Z-layered children, each with multi-layer blurred shadows and
+ 6px repeating wood grain — every swing frame re-rastered huge
+ layers, while aurora blobs, margin-animated symbols, a
+ background-position mesh and the particle canvas competed, and
+ the scroll engine interleaved rect reads with style writes
+ (forced reflow per scene per frame). Now: flattened leaves with
+ static painted shading (same 3D look, one layer per leaf),
+ cheaper shadows/gradients, transform/opacity only, background
+ animation paused while the door is mid-swing, will-change only
+ while swinging, shorter door track, and a read-then-write engine.
+ ================================================================ */
+/* --- door: one composited layer per leaf, static 3D shading --- */
+#doorScene{height:122svh}
+.door{transform-style:flat;overflow:visible;contain:layout style;
+ background:
+  linear-gradient(102deg,rgba(255,232,180,.26),transparent 32%,rgba(24,12,2,.34) 88%),
+  repeating-linear-gradient(90deg,rgba(30,16,4,.5) 0 2px,transparent 2px 118px),
+  linear-gradient(180deg,#96642f 0%,#7d5023 40%,#633d17 78%,#4c2c0f 100%)}
+.door-l{box-shadow:inset -26px 0 30px rgba(20,10,2,.5),inset 0 0 0 2px rgba(38,20,6,.6)}
+.door-r{box-shadow:inset 26px 0 30px rgba(20,10,2,.5),inset 0 0 0 2px rgba(38,20,6,.6)}
+.door-panel{transform:none;
+ background:linear-gradient(155deg,rgba(255,232,180,.2),rgba(30,16,4,.32) 72%),
+  linear-gradient(180deg,#855628,#5f3c18);
+ box-shadow:inset 3px 3px 0 rgba(255,232,180,.5),inset -4px -4px 0 rgba(24,12,2,.6),
+  inset 0 0 0 6px rgba(122,74,38,.6),inset 0 12px 20px rgba(20,10,2,.45)}
+.door-sign{transform:translateX(-50%);box-shadow:0 8px 16px rgba(20,10,2,.5),
+ inset 0 2px 0 rgba(255,248,220,.9),inset 0 -3px 5px rgba(80,56,8,.55)}
+.handle{transform:none;box-shadow:6px 10px 16px rgba(20,10,2,.55),
+ inset 2px 0 3px rgba(255,248,220,.8),inset -3px 0 5px rgba(80,56,8,.6)}
+.handle i{box-shadow:5px 8px 14px rgba(20,10,2,.5),
+ inset 0 3px 3px rgba(255,248,220,.9),inset 0 -3px 4px rgba(80,56,8,.55)}
+.hinge{transform:none;box-shadow:4px 6px 12px rgba(20,10,2,.5),
+ inset 0 2px 0 rgba(255,248,220,.8)}
+.kickplate{transform:none;box-shadow:0 6px 12px rgba(20,10,2,.45),
+ inset 0 2px 0 rgba(255,248,220,.85)}
+.door-shade{display:none}
+.door-edge{box-shadow:none}
+.door-latch{box-shadow:0 3px 7px rgba(20,10,2,.45)}
+.door-frame{transform:none;
+ box-shadow:inset 0 0 0 3px rgba(217,171,74,.55),inset 0 0 0 8px rgba(38,20,6,.9),
+  inset 0 0 40px rgba(20,10,2,.45)}
+.door-frame::before{box-shadow:0 6px 14px rgba(20,10,2,.4)}
+.door-seam{box-shadow:0 0 14px 4px rgba(255,220,130,.7)}
+.board-sweep{display:none}
+.board{transform-style:flat;
+ box-shadow:0 26px 52px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.3),
+  inset 0 0 60px rgba(0,0,0,.32)}
+.board{transform:none}
+.board>*{transform:none}
+.board .polaroid{transform:none}
+body.door-live .door{will-change:transform}
+/* ambient layers sit behind the classroom wall during the hero:
+   hiding them there costs nothing visually and frees the swing */
+body.door-hero .aurora,body.door-hero #fxCanvas,
+body.door-hero .fx-symbols{visibility:hidden}
+/* background motion rests while the door is mid-swing */
+body.door-live .aurora i,body.door-live .fx-symbols span,
+body.door-live .marquee .track,body.door-live .stamp,
+body.door-live #waFloat,body.door-live .bd-ring,
+body.door-live .bd-chip,body.door-live .bd-play,
+body.door-live .bd-glow{animation-play-state:paused!important}
+/* cheaper ambient layers on desktop */
+.aurora i{width:44vmax;height:44vmax;opacity:.38}
+section.blk::before,.board-section::before{animation:none}
+@keyframes fxFloat{from{translate:0 0}to{translate:0 -26px}}
+@keyframes bdChip{from{translate:0 0}to{translate:0 -16px}}
+@media(max-width:900px){
+ #doorScene{height:118svh}
+ /* success phrase: two balanced, readable lines everywhere */
+ .phrase,.board .phrase,.cover .sphrase,footer .ftheme{
+  white-space:normal;text-wrap:balance;max-width:100%;
+  font-size:clamp(15px,4.6vw,17.5px);font-weight:800;
+  line-height:1.55;letter-spacing:0;overflow-wrap:normal}
+ .board .phrase{margin-top:12px;padding-top:12px;color:#fff}
+ .finale .phrase{font-size:clamp(17px,5.4vw,21px);line-height:1.5}
+ .cta .phrase,[data-page="join"] .cta .phrase{
+  font-size:clamp(15px,4.6vw,17.5px)}
+ .cover .sphrase{margin-top:10px}
+ footer .ftheme{margin:16px 0 10px}
+ .marquee span{font-size:15px}
+}
+@media(max-width:640px){
+ /* hero board re-grid: phrase full width, photo beside buttons */
+ .board-wrap{padding:calc(var(--nav) + 6px) 3.5% 84px;justify-items:stretch;grid-template-columns:minmax(0,1fr)}
+ .board{width:auto}
+ .board{display:grid;grid-template-columns:minmax(0,1fr) 104px;
+  column-gap:12px;row-gap:8px;padding:15px 15px 16px;border-width:7px;
+  align-items:start}
+ .board>div{display:contents}
+ .board .hero-identity{grid-column:1/-1;grid-row:1;gap:10px}
+ .board .hero-mark{width:32px;height:32px}
+ .board .b-kick{font-size:10.5px;letter-spacing:.06em;line-height:1.45}
+ .board h1{grid-column:1/-1;grid-row:2;margin-top:0;
+  font-size:clamp(24px,7.6vw,31px);white-space:nowrap}
+ .board .diploma{grid-column:1/-1;grid-row:3;margin-top:0;
+  font-size:12.5px;line-height:1.5}
+ .board .phrase{grid-column:1/-1;grid-row:4;margin-top:2px;padding-top:10px}
+ .board .underline-draw{grid-column:1/-1;grid-row:5;width:min(300px,86%)}
+ .board .offer-hero{grid-column:1/-1;grid-row:6;margin-top:2px;
+  max-width:none;padding:9px 12px;display:flex;flex-wrap:wrap;
+  align-items:baseline;gap:2px 10px}
+ .board .offer-hero span{display:none}
+ .board .offer-hero b{font-size:14.5px;line-height:1.4}
+ .board .chalk-ticks{grid-column:1/-1;grid-row:7;margin-top:4px;
+  font-size:13px;gap:5px 14px;align-content:start}
+ .board .ctas{grid-column:1;grid-row:8;margin-top:2px;gap:8px}
+ .board .ctas .btn{flex:1 1 100%;padding:11px 12px;font-size:13.5px;min-height:44px;border-radius:16px;line-height:1.35}
+ .board .b-chips{display:none}
+ .board .polaroid{grid-column:2;grid-row:8;width:104px;
+  justify-self:end;align-self:center;padding:5px}
+ .board .polaroid img{height:100px;min-height:0}
+ .board .polaroid figcaption{display:none}
+ #waFloat{padding:11px 14px;font-size:13.5px;
+  transition:opacity .25s ease,transform .25s ease}
+
+}
+@media(max-width:640px) and (max-height:730px){
+ .board{row-gap:6px;padding:12px 13px 13px}
+ .board .hero-mark{width:28px;height:28px}
+ .board h1{font-size:clamp(22px,7.2vw,27px)}
+ .board .diploma{font-size:11.5px;line-height:1.42}
+ .board .phrase{font-size:clamp(14px,4.4vw,16px);line-height:1.48;
+  margin-top:0;padding-top:8px}
+ .board .offer-hero{padding:8px 10px}
+ .board .offer-hero b{font-size:13px}
+ .board .chalk-ticks{font-size:11.5px;gap:3px 9px;margin-top:3px}
+ .board .ctas .btn{padding:9px 11px;font-size:12.5px;min-height:40px}
+ .board .polaroid img{height:84px}
+}
+@media(max-width:640px) and (max-height:610px){
+ /* very short phones: ticks duplicate the book-door list below */
+ .board .chalk-ticks{display:none}
+ .board .ctas{grid-row:7}
+ .board .polaroid{grid-row:7}
+ .board-wrap{padding-bottom:82px}
+ .board{padding:10px 12px 11px;row-gap:5px}
+ .board .diploma{font-size:11px;line-height:1.38}
+ .board .phrase{font-size:13.5px;line-height:1.45;padding-top:7px}
+ .board .offer-hero{padding:7px 9px}
+ .board .ctas .btn{min-height:38px;padding:8px 10px;font-size:12px}
+ .board .polaroid img{height:72px}
+}
+
 </style>
 </head>
 <body>
@@ -3596,48 +3750,58 @@ function measureScenes(){
  el._film = $(".film-track", el); el._book = $("[data-book]", el);
  });
 }
-var doorShades = $$(".door-shade"), wallEl = $(".wall");
 var doorLevers = $$(".door .handle i"), doorEdges = $$(".door-edge"), doorLatches = $$(".door-latch");
+var doorLive = false, doorHero = false, doorPressLast = -1, doorFadeLast = -1, tickState = -1;
 function applyDoor(p){
- /* physically believable sequence: brass levers press down first,
-    latch retracts, seam light appears, then leaves swing on hinges.
-    Scrolling up reverses every step in order. */
+ /* Sequence: brass levers press, latch retracts, seam light, leaves
+    swing on hinges; scrolling up reverses it. Transform/opacity only,
+    and each sub-part is written only while its own phase is moving —
+    once the levers are down they cost nothing for the rest of the swing.
+    body.door-live pauses ambient animation + holds will-change only
+    while the door is actually mid-swing. */
+ var live = p > 0.001 && p < 0.999;
+ if(live !== doorLive){ doorLive = live;
+  document.body.classList.toggle("door-live", live); }
  var press = clamp(p / 0.12);
  press = press * press * (3 - 2 * press);
- doorLevers.forEach(function(lv, i){
-  lv.style.transform = "translateZ(10px) rotate(" + ((i === 0 ? -1 : 1) * press * 26).toFixed(2) + "deg)";
- });
- doorLatches.forEach(function(lt, i){
-  lt.style.transform = "translateZ(24px) translateX(" + ((i === 0 ? -1 : 1) * press * 20).toFixed(1) + "px)";
-  lt.style.opacity = (1 - press * 0.85).toFixed(3);
- });
+ if(Math.abs(press - doorPressLast) > 0.002){
+  doorPressLast = press;
+  doorLevers.forEach(function(lv, i){
+   lv.style.transform = "rotate(" + ((i === 0 ? -1 : 1) * press * 26).toFixed(2) + "deg)";
+  });
+  doorLatches.forEach(function(lt, i){
+   lt.style.transform = "translateX(" + ((i === 0 ? -1 : 1) * press * 20).toFixed(1) + "px)";
+   lt.style.opacity = (1 - press * 0.85).toFixed(3);
+  });
+ }
  var q = clamp((p - 0.09) / 0.91);
  var e = q < 0.5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2;
- doorEdges.forEach(function(ed){ ed.style.opacity = (Math.sin(q * Math.PI) * 0.95).toFixed(3); });
- var ang = 89 * e, fade = p < 0.84 ? 1 : Math.max(0, 1 - (p - 0.84) / 0.15);
- doorL.style.transform = "rotateY(" + (-ang).toFixed(2) + "deg) translateZ(" + (e*26).toFixed(1) + "px)";
- doorR.style.transform = "rotateY(" + ang.toFixed(2) + "deg) translateZ(" + (e*26).toFixed(1) + "px)";
- doorL.style.opacity = doorR.style.opacity = fade.toFixed(3);
- doorShades.forEach(function(s){ s.style.opacity = (e * 0.34).toFixed(3); });
+ var ang = 89 * e;
+ doorL.style.transform = "rotateY(" + (-ang).toFixed(2) + "deg)";
+ doorR.style.transform = "rotateY(" + ang.toFixed(2) + "deg)";
+ var edgeO = Math.sin(q * Math.PI) * 0.95;
+ doorEdges.forEach(function(ed){ ed.style.opacity = edgeO.toFixed(3); });
+ var fade = p < 0.84 ? 1 : Math.max(0, 1 - (p - 0.84) / 0.15);
+ if(Math.abs(fade - doorFadeLast) > 0.002){
+  doorFadeLast = fade;
+  doorL.style.opacity = doorR.style.opacity = fade.toFixed(3);
+  if(frameEl) frameEl.style.opacity = fade.toFixed(3);
+ }
  if(seamEl){ var seamIn = clamp((p - 0.07) / 0.1);
- seamEl.style.opacity = (seamIn * Math.max(0, 0.95 - q * 1.55)).toFixed(3);
- seamEl.style.transform = "translateX(-50%) scaleX(" + (1 + e * 11).toFixed(2) + ")"; }
- if(frameEl) frameEl.style.opacity = fade.toFixed(3);
+  seamEl.style.opacity = (seamIn * Math.max(0, 0.95 - q * 1.55)).toFixed(3);
+  seamEl.style.transform = "translateX(-50%) scaleX(" + (1 + e * 11).toFixed(2) + ")"; }
  if(doorLight) doorLight.style.opacity = (Math.sin(p * Math.PI) * 0.95).toFixed(3);
- if(wallEl) wallEl.style.transform = "scale(" + (1 + e * 0.045).toFixed(4) + ")";
- boardEl.style.transform = "translate3d(0," + ((1 - e) * 22).toFixed(1) + "px,0) rotateX(" + ((1 - e) * 5).toFixed(2) + "deg) scale(" + (0.925 + 0.085 * e).toFixed(4) + ")";
- boardEl.style.opacity = (0.9 + 0.1 * e).toFixed(3);
- boardPhoto.style.transform = "translate3d(0," + ((1 - q) * 24).toFixed(1) + "px,64px) rotate(" + (3 - 5 * p).toFixed(2) + "deg) rotateY(" + (-10 + 14 * p).toFixed(2) + "deg)";
- if(sweepEl) sweepEl.style.transform = "translate3d(" + (-170 + p * 460).toFixed(1) + "%,0,0) skewX(-14deg)";
- ticks.forEach(function(t, i){ t.classList.toggle("on", q > 0.06 + i * 0.17); });
+ /* Board and photo stay static behind the leaves: transforming that
+    large gradient/text/photo layer every frame was the biggest part
+    of the desktop door lag. The leaves + light reveal it instead. */
+ var tickN = 0;
+ ticks.forEach(function(t, i){ if(q > 0.06 + i * 0.17) tickN = i + 1; });
+ if(tickN !== tickState){ tickState = tickN;
+  ticks.forEach(function(t, i){ t.classList.toggle("on", i < tickN); }); }
 }
 function applyJourney(p){
  if(!pathPts.length || !jTrack) return;
- if(!trackW || !trackH){
- var tr = jTrack.getBoundingClientRect();
- trackW = tr.width; trackH = tr.height;
- if(!trackW || !trackH) return;
- }
+ if(!trackW || !trackH) return; /* size cached in engine read phase */
  var pt = pathPoint(p);
  var x = pt.x / 1200 * trackW, y = pt.y / 300 * trackH;
  var ang = Math.atan2((pt.y2 - pt.y) / 300 * trackH, (pt.x2 - pt.x) / 1200 * trackW) * 180 / Math.PI;
@@ -3683,6 +3847,7 @@ function sceneProgress(scene, vh){
     scrub, as a direct function of scroll position: no lerp, no queue,
     so a fast fling snaps the scene to its exact state immediately. */
  var r = scene.getBoundingClientRect();
+ scene._bottom = r.bottom;
  if(!r.height) return 0;
  var travel = Math.max(1, r.height - vh);
  var offset = Math.max(0, Math.min(travel, -r.top));
@@ -3695,33 +3860,48 @@ function wakeEngine(){
  if(!engineOn){ engineOn = true; requestAnimationFrame(engine); }
 }
 function engineStep(){
- var changed = false;
+ /* Read phase first, write phase second: interleaving rect reads with
+    style writes forced a synchronous reflow per scene per frame,
+    which was a real part of the door-swing lag on desktop. */
  var vh = window.innerHeight || document.documentElement.clientHeight;
+ var ribbonP = -1;
  if(mainEl){
- var mr = mainEl.getBoundingClientRect();
- var rp = clamp(-mr.top / Math.max(1, mr.height - vh));
- if(Math.abs(rp - ribbonLast) > 0.0004){
- ribbonLast = rp; changed = true;
- ribbon.style.transform = "scaleX(" + rp.toFixed(4) + ")";
+  var mr = mainEl.getBoundingClientRect();
+  ribbonP = clamp(-mr.top / Math.max(1, mr.height - vh));
  }
+ if((!trackW || !trackH) && jTrack){
+  var tr = jTrack.getBoundingClientRect();
+  trackW = tr.width; trackH = tr.height;
  }
+ var jobs = [], heroVisible = false;
  pins.forEach(function(scene){
- var p = sceneProgress(scene, vh);
- if(Math.abs(p - scene._last) < 0.0004) return;
- scene._last = p; changed = true;
- if(scene.id === "doorScene") applyDoor(p);
- else if(scene.id === "journeyScene") applyJourney(p);
- else if(scene.id === "notebookScene") applyNotebook(p);
+  var p = sceneProgress(scene, vh);
+  if(scene.id === "doorScene") heroVisible = scene._bottom > vh * 0.8;
+  if(Math.abs(p - scene._last) >= 0.0004) jobs.push([scene, p]);
  });
  scrubs.forEach(function(el){
- var r = el.getBoundingClientRect();
- if(r.bottom < -vh || r.top > vh * 2) return;
- if(!r.height) return;
- var p = clamp((vh - r.top) / (r.height + vh));
- if(Math.abs(p - el._last) < 0.0004) return;
- el._last = p; changed = true;
- if(el._film) el._film.style.transform = "translate3d(" + (-34 * p).toFixed(2) + "%,0,0)";
- if(el._book) el._book.style.transform = "rotateY(" + (-30 + 60 * p).toFixed(2) + "deg) rotateX(7deg) translateY(" + (-14 * Math.sin(p * Math.PI)).toFixed(1) + "px)";
+  var r = el.getBoundingClientRect();
+  if(r.bottom < -vh || r.top > vh * 2 || !r.height) return;
+  var p = clamp((vh - r.top) / (r.height + vh));
+  if(Math.abs(p - el._last) >= 0.0004) jobs.push([el, p]);
+ });
+ var changed = false;
+ if(heroVisible !== doorHero){ doorHero = heroVisible;
+  document.body.classList.toggle("door-hero", heroVisible); }
+ if(ribbonP >= 0 && Math.abs(ribbonP - ribbonLast) > 0.0004){
+  ribbonLast = ribbonP; changed = true;
+  ribbon.style.transform = "scaleX(" + ribbonP.toFixed(4) + ")";
+ }
+ jobs.forEach(function(job){
+  var el = job[0], p = job[1];
+  el._last = p; changed = true;
+  if(el.id === "doorScene") applyDoor(p);
+  else if(el.id === "journeyScene") applyJourney(p);
+  else if(el.id === "notebookScene") applyNotebook(p);
+  else {
+   if(el._film) el._film.style.transform = "translate3d(" + (-34 * p).toFixed(2) + "%,0,0)";
+   if(el._book) el._book.style.transform = "rotateY(" + (-30 + 60 * p).toFixed(2) + "deg) rotateX(7deg) translateY(" + (-14 * Math.sin(p * Math.PI)).toFixed(1) + "px)";
+  }
  });
  return changed;
 }
@@ -4008,6 +4188,7 @@ var ticking=false;
 function parallax(){
  ticking=false;
  if(window.innerWidth<640)return;
+ if(document.body.classList.contains("door-live"))return;
  var y=window.scrollY||0;
  Array.prototype.forEach.call(layer.children,function(sp,i){
   var d=parseFloat(sp.dataset.depth);
