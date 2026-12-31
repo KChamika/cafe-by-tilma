@@ -2982,6 +2982,74 @@ section.blk::before,.board-section::before{animation:none}
  .board .polaroid img{height:72px}
 }
 
+/* ================================================================
+ ROUND 19 · NO BLANK BOTTOMS (every section, phone + desktop)
+ Audit found the blank band at each section bottom was stacked
+ spacing: section.blk padded 100px top AND bottom on desktop
+ (200px between contents), the notebook floated in a 100svh stage
+ at 60-66svh tall (~150-180px under it), the 3D book stage was
+ 560/430px around a ~424/317px object, sticky tracks ran
+ 122-152svh, hidden film-strip spacers remained, and on phones
+ footer padding + body padding both paid for the bottom nav.
+ Now: one comfortable breathing band per transition (~42px
+ desktop / ~30px phone at each section bottom), notebook and
+ book sized to fill their stages, shorter pinned tracks so the
+ next section starts right as each animation completes, spacers
+ collapsed, bottom-nav clearance paid once (body only).
+ Door swing, two-line success phrase, white ruled notebook and
+ native-sticky fast-scroll behaviour are untouched.
+ ================================================================ */
+section.blk{padding:46px 0 42px}
+section.blk.bookdoor-section{padding-top:40px;padding-bottom:40px}
+.pagehead{padding:calc(var(--nav) + 34px) 0 4px}
+#doorScene{height:114svh}#journeyScene{height:136svh}#notebookScene{height:126svh}
+.board-wrap{padding:calc(var(--nav) + 10px) 18.5% 28px}
+.bd-stage{min-height:472px}
+.bd-object{width:min(520px,96%)}
+.j-steps{bottom:28px}
+.notebook-stage{padding:calc(var(--nav) + 10px) 16px 24px}
+.notebook{height:min(76svh,660px)}
+.finale{padding:clamp(26px,3.6vw,38px) 18px 2px}
+.cta{padding:clamp(28px,4.2vw,44px)}
+footer{padding:44px 0 28px}
+.steps{margin-bottom:20px}
+.yt-badge{margin:18px 0}
+.lock-note{margin-top:18px}
+.fb-rows{gap:14px}
+.fb-row{padding:6px 0}
+.poster-row{gap:22px}
+.class-grid{gap:22px}
+.yt-grid{gap:18px}
+[data-page="classes"] div[style*="height:60px"]{height:22px!important}
+[data-page="lessons"] div[style*="height:36px"]{height:14px!important}
+@media(max-width:900px){
+ section.blk{padding:32px 0 30px}
+ section.blk.bookdoor-section{padding-top:28px;padding-bottom:26px}
+ .pagehead{padding:calc(var(--nav) + 24px) 0 2px}
+ #doorScene{height:112svh}#journeyScene{height:130svh}#notebookScene{height:122svh}
+ .board-wrap{padding:calc(var(--nav) + 8px) 4% 84px}
+ .bookdoor-grid{gap:14px}
+ .bookdoor-ctas{margin-top:12px}
+ .bd-stage{min-height:368px}
+ .notebook-stage{padding:calc(var(--nav) + 8px) 10px 84px}
+ .notebook{height:min(74svh,620px)}
+ .finale{padding-top:26px}
+ .cta{padding:26px 20px}
+ footer{padding:36px 0 16px}
+ h2.big{margin:6px 0 10px}
+ .class-grid{gap:16px}
+ .yt-grid{gap:14px}
+}
+@media(max-width:860px){
+ /* bottom nav clearance paid once, here on body (nav occupies
+    ~76px; footer bottom padding no longer pays for it again) */
+ body{padding-bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+ .j-steps{bottom:84px}
+}
+@media(max-width:640px){
+ .board-wrap{padding:calc(var(--nav) + 6px) 3.5% 84px}
+}
+
 </style>
 </head>
 <body>
@@ -3191,13 +3259,13 @@ section.blk::before,.board-section::before{animation:none}
  <div class="wrap">
  <span class="kick rv"> 03 · New Classes</span>
  <h2 class="big rv">ඔයාගෙ <span class="hl">Batch එක</span> තෝරන්න</h2>
- <p class="lead rv" style="margin-bottom:38px">2027 Unit Recover Programme එකයි, 2028 Theory Class එකයි — දෙකම Online, දිවයිනටම.</p>
+ <p class="lead rv" style="margin-bottom:24px">2027 Unit Recover Programme එකයි, 2028 Theory Class එකයි — දෙකම Online, දිවයිනටම.</p>
  <div class="class-grid" data-class-cards></div>
  </div>
  </section>
 
  <!-- 4 · lessons film -->
- <section class="blk" style="background:var(--paper2);padding-bottom:46px;overflow:hidden">
+ <section class="blk" style="background:var(--paper2);overflow:hidden">
  <div class="wrap">
  <div class="lessons-head" data-scrub>
  <div>
@@ -3211,11 +3279,10 @@ section.blk::before,.board-section::before{animation:none}
  </div></div>
  </div>
  </div>
- <div style="height:20px"></div>
  <div data-scrub>
  <div class="film-strip" aria-hidden="true"><div class="film-track" id="filmTrack"></div></div>
  </div>
- <div class="wrap" style="margin-top:24px">
+ <div class="wrap" style="margin-top:18px">
  <div class="yt-grid" data-yt-grid></div>
  <div style="text-align:center;margin-top:22px">
  <button class="btn red magnetic" data-go="lessons">▶ Free Lessons පිටුවට යන්න</button>
@@ -3229,14 +3296,14 @@ section.blk::before,.board-section::before{animation:none}
  <span class="kick rv">05 · Student Feedback</span>
  <h2 class="big rv">ළමයින්ගේ <span class="hl">ආදරය</span></h2>
  <p class="fb-subtitle rv">Student Feedback</p>
- <p class="lead rv" style="margin-bottom:36px">2026 O/L batch එකේ සිසුන්ගෙන් ලැබුණු ඇත්තම අදහස් — ඔවුන් ලියූ විදිහටම.</p>
+ <p class="lead rv" style="margin-bottom:24px">2026 O/L batch එකේ සිසුන්ගෙන් ලැබුණු ඇත්තම අදහස් — ඔවුන් ලියූ විදිහටම.</p>
  </div>
  <div class="fb-rows" id="fbRows"></div>
  <div class="wrap">
  <div class="finale rv">
  <span class="hand">අවසානයේ කියන්න තියෙන්නේ මේකයි</span>
  <p class="phrase">Success එකට යන Smart Student ලාගෙ තේරීම 💜</p>
- <div style="margin-top:28px;display:flex;gap:13px;justify-content:center;flex-wrap:wrap">
+ <div style="margin-top:20px;display:flex;gap:13px;justify-content:center;flex-wrap:wrap">
  <button class="btn yel magnetic" data-go="feedback">ළමයින්ගේ ආදරය බලන්න →</button>
  <button class="btn chalkline magnetic" data-go="join"> දැන්ම Join වෙන්න</button>
  </div>
@@ -3267,7 +3334,7 @@ section.blk::before,.board-section::before{animation:none}
  <h2 class="big">2027 / 2028 <span class="hl">සා/පෙළ ICT</span><br>නව පන්ති ආරම්භය</h2>
  <p class="lead">ඔබගේ ICT විෂය නිවැරදි මගපෙන්වීමක් යටතේ මුල සිටම ඉගෙන ගැනීමට දැන් අවස්ථාව! දෙකම Online, දිවයිනටම. ජනවාරි 03 ඉරිදා ආරම්භය.</p>
  </div>
- <section class="blk ruled" style="padding-top:44px"><div class="wrap">
+ <section class="blk ruled" style="padding-top:26px"><div class="wrap">
  <div class="offer-banner" data-offer-slot="banner" hidden></div>
  <div class="class-grid" data-class-cards></div>
 
@@ -3301,7 +3368,7 @@ section.blk::before,.board-section::before{animation:none}
  </div>
  </div>
 
- <div class="cta rv" style="margin-top:64px">
+ <div class="cta rv" style="margin-top:34px">
  <h2>ඉදිරියට යන්න, <span class="hl">ජයගන්න…</span> </h2>
  <p>ගෙවීම් කළ යුතු කාලසීමාව: ජනවාරි 02 දින සිට ජනවාරි 10 දින දක්වා. ගෙවීමෙන් පසු Payment Screenshot එක හෝ Bank Slip එක WhatsApp කරන්න.</p>
  <div class="row"><button class="btn yel magnetic" data-go="join" data-scroll-to="bankDetails"> Bank Details</button></div>
@@ -3357,13 +3424,13 @@ section.blk::before,.board-section::before{animation:none}
  <p class="fb-subtitle">Student Feedback</p>
  <p class="lead">2026 O/L batch එකේ සිසුන්ගෙන් සහ YouTube comments වලින් ලැබුණු ඇත්තම අදහස් — ඔවුන් ලියූ විදිහටම.</p>
  </div>
- <div class="wrap" style="padding-bottom:70px">
- <div style="height:34px"></div>
+ <div class="wrap" style="padding-bottom:34px">
+ <div style="height:18px"></div>
  <div class="fb-grid" id="fbGrid"></div>
  <div class="finale rv">
  <span class="hand">ඊළඟ සාර්ථක කතාව ඔයාගෙ වෙන්න පුළුවන්</span>
  <p class="phrase">Success එකට යන Smart Student ලාගෙ තේරීම 💜</p>
- <div style="margin-top:28px;display:flex;gap:13px;justify-content:center;flex-wrap:wrap">
+ <div style="margin-top:20px;display:flex;gap:13px;justify-content:center;flex-wrap:wrap">
  <button class="btn yel magnetic" data-go="join">දැන්ම Join වෙන්න </button>
  <button class="btn chalkline magnetic" data-go="lessons">Free පාඩම් බලන්න ▶</button>
  </div>
@@ -3379,7 +3446,7 @@ section.blk::before,.board-section::before{animation:none}
  <h2 class="big">පියවර 3 කින් <span class="hl">ලියාපදිංචි</span> වෙන්න</h2>
  <p class="lead">ජනවාරි 02 ත් 10 ත් අතර දිනයන්හි පන්ති ගාස්තු ගෙවා ලියාපදිංචි වීම අනිවාර්ය වේ. <strong>Grade 11 — රු. 1,500/-</strong> · <strong>Grade 10 — රු. 1,300/-</strong></p>
  </div>
- <section class="blk desk-section" style="padding-top:44px"><div class="wrap">
+ <section class="blk desk-section" style="padding-top:16px"><div class="wrap">
  <div class="steps">
  <div class="step rv"><span class="tape"></span><div class="n">01</div><h3> ගාස්තුව ගෙවන්න</h3><p>පහළ People's Bank ගිණුමට ඔයාගෙ batch එකේ මාසික ගාස්තුව ගෙවන්න.<br><b>Grade 11 — රු. 1,500/-</b><br><b>Grade 10 — රු. 1,300/-</b></p></div>
  <div class="step rv d1"><span class="tape"></span><div class="n">02</div><h3> Screenshot එක යවන්න</h3><p>ගෙවීමෙන් පසු Payment Screenshot එක හෝ Bank Slip එක WhatsApp කරන්න.<br><b style="color:var(--green)">076 370 0102</b></p></div>
@@ -3410,7 +3477,7 @@ section.blk::before,.board-section::before{animation:none}
  <span class="tape"></span><div class="ic">03</div><h3>WhatsApp Channel</h3><p>පන්ති නිවේදන සහ අලුත් updates මුලින්ම ලබාගන්න follow කරන්න.</p><div class="go">Channel එකට යන්න →</div></a>
  </div>
 
- <div class="cta rv" style="margin-top:56px">
+ <div class="cta rv" style="margin-top:20px">
  <p class="phrase" style="margin:0 0 14px">Success එකට යන Smart Student ලාගෙ තේරීම 💜</p>
  <p>ඔයාත් ඒ Smart Students ලා අතරට එන්න — අදම තීරණය ගන්න.</p>
  <div class="row"><a class="btn grn magnetic" href="https://wa.me/94763700102?text=Hello%20sir%2C%20I%20want%20to%20join%20the%20O%2FL%20ICT%20online%20class." target="_blank" rel="noopener"> දැන්ම WhatsApp කරන්න</a></div>
