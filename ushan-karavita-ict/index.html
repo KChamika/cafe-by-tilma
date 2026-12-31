@@ -2743,6 +2743,91 @@ header{background:rgba(7,13,31,.97)}
  .aurora,#fxCanvas,.fx-symbols{display:none!important}
 }
 
+/* ================================================================
+ ROUND 17 · PHONE: success phrase clear + full notebook spread
+ - The success phrase is sized to the viewport so the whole line
+   (heart included) fits inside its card/board on 360-430px phones:
+   nothing cropped, nothing overlapping it, and the hero board is
+   compacted so photo/name/diploma/buttons all stay inside the
+   stage, clear of the header and bottom nav.
+ - The notebook chapter shows the FULL open spread on phones too:
+   both white black-ruled pages side by side (the left page was
+   display:none and the flip covered the whole width), with the
+   cover flipping from the centre spine. Type/slips are scaled to
+   the half-page width so the timetable stays readable, and the
+   sticky note that sat on top of the page is hidden on phones.
+ ================================================================ */
+@media(max-width:900px){
+ /* success phrase: one full line everywhere it appears */
+ .phrase,.cover .sphrase,footer .ftheme{
+  white-space:nowrap;max-width:100%;letter-spacing:0;
+  font-size:clamp(10.5px,3.02vw,13px);line-height:1.45}
+ .finale .phrase{font-size:clamp(12px,3.6vw,17px)}
+ .board .phrase{margin-top:10px;padding-top:10px}
+ .cover{padding:30px 18px 26px 42px}
+ .cover .sphrase{margin-top:7px}
+ /* hero board fits the stage: nothing under header/bottom nav */
+ .board-wrap{padding:calc(var(--nav) + 8px) 4% 92px}
+ .board{padding:16px 16px 18px;gap:10px}
+ .board h1{font-size:clamp(25px,7.5vw,34px);margin-top:8px}
+ .board .diploma{font-size:12.5px;line-height:1.45;margin-top:8px}
+ .chalk-ticks{font-size:12.5px;gap:4px 12px;margin-top:10px}
+ .board .ctas{margin-top:12px;gap:8px}
+ .board .ctas .btn{padding:11px 15px;font-size:13.5px;min-height:44px}
+ .polaroid{width:min(158px,46vw)}
+ .polaroid img{height:104px;min-height:0}
+ .offer-hero{margin-top:10px}
+ /* book-door copy after removing the explanatory lines */
+ .bookdoor-section{padding-top:34px;padding-bottom:34px}
+ .bookdoor-ctas{margin-top:16px}
+}
+@media(max-width:860px){
+ /* notebook: full two-page spread, scaled to phone width */
+ .notebook-stage{padding:calc(var(--nav) + 8px) 10px 92px}
+ .notebook{width:100%;height:min(60svh,540px)}
+ .notebook::before{inset:4px -3px -5px 3px}
+ .notebook::after{inset:8px -5px -9px 6px}
+ .spread{grid-template-columns:1fr 1fr}
+ .page-half.left{display:block}
+ .page-half{padding:18px 10px 16px 25px;overflow:hidden;
+  background-image:
+   linear-gradient(90deg,transparent 0 16px,rgba(198,40,40,.8) 16px 17.5px,transparent 17.5px),
+   repeating-linear-gradient(180deg,transparent 0 25px,rgba(0,0,0,.45) 25px 26.5px)}
+ .page-half.left{
+  background-image:
+   linear-gradient(90deg,transparent 0 16px,rgba(198,40,40,.8) 16px 17.5px,transparent 17.5px),
+   repeating-linear-gradient(180deg,transparent 0 25px,rgba(0,0,0,.45) 25px 26.5px)}
+ .page-half.right{padding-left:21px;
+  background-image:
+   linear-gradient(90deg,transparent 0 12px,rgba(198,40,40,.8) 12px 13.5px,transparent 13.5px),
+   repeating-linear-gradient(180deg,transparent 0 25px,rgba(0,0,0,.45) 25px 26.5px)}
+ .page-half .kick{font-size:9px;letter-spacing:.07em}
+ .page-half h3{font-size:20px;line-height:1.28;margin-top:6px}
+ .page-half .hand-note{font-size:13px;line-height:1.65;margin-top:10px}
+ .slip{flex-wrap:wrap;gap:3px 7px;padding:9px;margin-top:9px;
+  font-size:12.5px;line-height:1.35}
+ .slip .yr{font-size:16px}
+ .slip small{margin-left:0;width:100%;text-align:left;
+  font-size:11.5px;line-height:1.5}
+ .flip-page{left:50%;width:50%}
+ .flip-front{padding:18px 10px 18px 20px;gap:8px;
+  background-image:
+   linear-gradient(90deg,transparent 0 12px,rgba(198,40,40,.8) 12px 13.5px,transparent 13.5px),
+   repeating-linear-gradient(180deg,transparent 0 25px,rgba(0,0,0,.45) 25px 26.5px)}
+ .flip-front .cov-ict{font-size:46px}
+ .flip-front .cov-t{font-size:16px}
+ .flip-front .cov-name{font-size:11px;padding:7px 9px;line-height:1.4}
+ .flip-back{padding:18px 10px 18px 25px;
+  background-image:
+   linear-gradient(90deg,transparent 0 16px,rgba(198,40,40,.8) 16px 17.5px,transparent 17.5px),
+   repeating-linear-gradient(180deg,transparent 0 25px,rgba(0,0,0,.45) 25px 26.5px)}
+ .flip-back .kick{font-size:9px;letter-spacing:.07em}
+ .flip-back .hand-note{font-size:14px!important;line-height:1.75!important}
+ .spiral{left:50%;width:16px;transform:translateX(-50%);
+  background-size:16px 38px}
+ .nb-sticky{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -2828,8 +2913,6 @@ header{background:rgba(7,13,31,.97)}
  <div class="wrap bookdoor-grid">
  <div class="bookdoor-copy">
  <span class="kick rv">Open Book Door · ICT Notebook</span>
- <h2 class="big rv">පොත ඇරෙනවා.<br><span class="hl">දොර ඇරෙනවා.</span></h2>
- <p class="lead rv">Theory, Past Papers, MCQ Practice, Essay Quiz — ඔක්කොම එකම ICT Notebook එකේ. පොත අල්ලලා හරවලා බලන්න, scroll කරනකොට පිටු ඇරෙනවා.</p>
  <div class="bookdoor-ctas rv">
  <button class="btn yel magnetic" data-go="join">දැන්ම ලියාපදිංචි වෙන්න</button>
  <button class="btn chalkline magnetic" data-go="lessons">▶ Free Lessons බලන්න</button>
@@ -2868,7 +2951,6 @@ header{background:rgba(7,13,31,.97)}
  <span class="bd-chip c4">Never Give Up</span>
  </div>
  <div class="bd-shadow" aria-hidden="true"></div>
- <span class="bd-hint" aria-hidden="true">↔ Drag කරන්න · Scroll කරන්න</span>
  </div>
  </div>
  </section>
